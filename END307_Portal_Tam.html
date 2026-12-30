@@ -1,0 +1,3210 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>END307 — Maliyet Muhasebesi • Adım Adım Çözüm Portalı</title>
+  <style>
+    /* =========================================================================
+       Tasarım Değişkenleri (Açık & Koyu Tema)
+       ========================================================================= */
+    :root {
+      --bg: #F6F7FB;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F4F9;
+      --surface-soft: #F8FAFC;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --primary: #1E3A8A;
+      --primary-hover: #172554;
+      --primary-soft: #EFF6FF;
+      --primary-border: #BFDBFE;
+      --success: #047857;
+      --success-soft: #ECFDF5;
+      --success-border: #A7F3D0;
+      --danger: #B91C1C;
+      --danger-soft: #FEF2F2;
+      --danger-border: #FECACA;
+      --warning: #B45309;
+      --warning-soft: #FFFBEB;
+      --warning-border: #FDE68A;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Adım Renk Paleti (Açık Tema) */
+      --s1-bg: #FEF3C7; --s1-border: #D97706; --s1-text: #92400E; --s1-soft: #FFFBEB;
+      --s2-bg: #D1FAE5; --s2-border: #059669; --s2-text: #065F46; --s2-soft: #ECFDF5;
+      --s3-bg: #DBEAFE; --s3-border: #2563EB; --s3-text: #1E40AF; --s3-soft: #EFF6FF;
+      --s4-bg: #EDE9FE; --s4-border: #7C3AED; --s4-text: #5B21B6; --s4-soft: #F5F3FF;
+      --s5-bg: #FFE4E6; --s5-border: #E11D48; --s5-text: #9F1239; --s5-soft: #FFF1F2;
+      --s6-bg: #CFFAFE; --s6-border: #0891B2; --s6-text: #155E75; --s6-soft: #ECFEFF;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-alt: #1E293B;
+      --surface-soft: #172033;
+      --border: #1F2937;
+      --border-strong: #334155;
+      --text: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --primary: #60A5FA;
+      --primary-hover: #93C5FD;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-border: rgba(96, 165, 250, 0.4);
+      --success: #34D399;
+      --success-soft: rgba(16, 185, 129, 0.16);
+      --success-border: rgba(52, 211, 153, 0.4);
+      --danger: #F87171;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --danger-border: rgba(248, 113, 113, 0.4);
+      --warning: #FBBF24;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --warning-border: rgba(251, 191, 36, 0.4);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+
+      /* Adım Renk Paleti (Koyu Tema - Yüksek Kontrast) */
+      --s1-bg: rgba(245, 158, 11, 0.28); --s1-border: #FBBF24; --s1-text: #FDE68A; --s1-soft: rgba(245, 158, 11, 0.12);
+      --s2-bg: rgba(16, 185, 129, 0.28); --s2-border: #34D399; --s2-text: #A7F3D0; --s2-soft: rgba(16, 185, 129, 0.12);
+      --s3-bg: rgba(59, 130, 246, 0.28); --s3-border: #60A5FA; --s3-text: #BFDBFE; --s3-soft: rgba(59, 130, 246, 0.12);
+      --s4-bg: rgba(139, 92, 246, 0.30); --s4-border: #A78BFA; --s4-text: #DDD6FE; --s4-soft: rgba(139, 92, 246, 0.14);
+      --s5-bg: rgba(244, 63, 94, 0.28);  --s5-border: #FB7185; --s5-text: #FECDD3; --s5-soft: rgba(244, 63, 94, 0.12);
+      --s6-bg: rgba(6, 182, 212, 0.28);  --s6-border: #22D3EE; --s6-text: #A5F3FC; --s6-soft: rgba(6, 182, 212, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-variant-numeric: tabular-nums;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 16px 16px 72px;
+    }
+
+    /* =========================================================================
+       Üst Bar & İstatistik Şeridi
+       ========================================================================= */
+    .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .topbar-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-tag {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    [data-theme="dark"] .brand-tag { color: #0B1120; }
+
+    .brand-title {
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 210px;
+      flex: 0 1 280px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.87rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .stat-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: var(--border-strong);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--success);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* =========================================================================
+       Butonlar & Rozetler
+       ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: var(--primary-border);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .btn-primary { color: #0B1120; }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .btn-warning {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .pdf-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .type-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .star-badge {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    /* =========================================================================
+       PDF Filtre Çipleri
+       ========================================================================= */
+    .filter-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip:hover { color: var(--text); border-color: var(--primary-border); }
+    .chip.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+    [data-theme="dark"] .chip.active { color: #0B1120; }
+
+    .chip-count {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.1);
+    }
+
+    .chip.active .chip-count { background: rgba(255, 255, 255, 0.25); }
+    [data-theme="dark"] .chip.active .chip-count { background: rgba(11, 17, 32, 0.28); }
+
+    /* =========================================================================
+       Soru Kartları Grid (Liste Görünümü)
+       ========================================================================= */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+
+    .list-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+
+    .list-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-border);
+    }
+
+    .list-card.is-solved {
+      border-left: 4px solid var(--success);
+    }
+
+    .list-card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 8px;
+      line-height: 1.38;
+    }
+
+    .list-card-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .list-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* =========================================================================
+       ÇALIŞMA EKRANI (SPLIT-SCREEN ADIM ADIM ÇÖZÜM TAHTASI)
+       ========================================================================= */
+    .workspace-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ws-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ws-title-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ws-title {
+      font-size: clamp(1.15rem, 2.2vw, 1.48rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* 3'lü Mod Seçici (Segmented Control) */
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Split Screen Layout */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 0.92fr) minmax(380px, 1.28fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .split-layout.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .left-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 16px;
+    }
+
+    .panel-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .question-text {
+      font-size: 0.96rem;
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .question-text p + p { margin-top: 10px; }
+
+    /* Otomatik Veri Vurgulama (data-hl) */
+    .hl {
+      display: inline;
+      padding: 1px 5px;
+      border-radius: 5px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.25s ease;
+      font-weight: 600;
+    }
+
+    .hl.hl-done-1 { background: var(--s1-soft); border-bottom-color: var(--s1-border); }
+    .hl.hl-done-2 { background: var(--s2-soft); border-bottom-color: var(--s2-border); }
+    .hl.hl-done-3 { background: var(--s3-soft); border-bottom-color: var(--s3-border); }
+    .hl.hl-done-4 { background: var(--s4-soft); border-bottom-color: var(--s4-border); }
+    .hl.hl-done-5 { background: var(--s5-soft); border-bottom-color: var(--s5-border); }
+    .hl.hl-done-6 { background: var(--s6-soft); border-bottom-color: var(--s6-border); }
+
+    .hl.hl-active-1 { background: var(--s1-bg); color: var(--s1-text); border-bottom: 2px solid var(--s1-border); box-shadow: 0 0 0 2px var(--s1-bg); }
+    .hl.hl-active-2 { background: var(--s2-bg); color: var(--s2-text); border-bottom: 2px solid var(--s2-border); box-shadow: 0 0 0 2px var(--s2-bg); }
+    .hl.hl-active-3 { background: var(--s3-bg); color: var(--s3-text); border-bottom: 2px solid var(--s3-border); box-shadow: 0 0 0 2px var(--s3-bg); }
+    .hl.hl-active-4 { background: var(--s4-bg); color: var(--s4-text); border-bottom: 2px solid var(--s4-border); box-shadow: 0 0 0 2px var(--s4-bg); }
+    .hl.hl-active-5 { background: var(--s5-bg); color: var(--s5-text); border-bottom: 2px solid var(--s5-border); box-shadow: 0 0 0 2px var(--s5-bg); }
+    .hl.hl-active-6 { background: var(--s6-bg); color: var(--s6-text); border-bottom: 2px solid var(--s6-border); box-shadow: 0 0 0 2px var(--s6-bg); }
+
+    /* Sağ Panel: Adım Kontrol Barı & Kartlar */
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stepper-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stepper-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .step-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+    }
+
+    .step-dot.done {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .step-dot.current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      transform: scale(1.08);
+    }
+
+    [data-theme="dark"] .step-dot.current { color: #0B1120; }
+
+    .stepper-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .auto-progress {
+      width: 100%;
+      height: 4px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .auto-progress.active { display: block; }
+
+    .auto-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width linear;
+    }
+
+    /* Adım Kartı (4 Zorunlu Bileşen) */
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      animation: fadeSlide 0.28s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-card.c1 { border-left: 5px solid var(--s1-border); }
+    .step-card.c2 { border-left: 5px solid var(--s2-border); }
+    .step-card.c3 { border-left: 5px solid var(--s3-border); }
+    .step-card.c4 { border-left: 5px solid var(--s4-border); }
+    .step-card.c5 { border-left: 5px solid var(--s5-border); }
+    .step-card.c6 { border-left: 5px solid var(--s6-border); }
+
+    .step-head {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .step-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .c1 .step-tag { background: var(--s1-bg); color: var(--s1-text); }
+    .c2 .step-tag { background: var(--s2-bg); color: var(--s2-text); }
+    .c3 .step-tag { background: var(--s3-bg); color: var(--s3-text); }
+    .c4 .step-tag { background: var(--s4-bg); color: var(--s4-text); }
+    .c5 .step-tag { background: var(--s5-bg); color: var(--s5-text); }
+    .c6 .step-tag { background: var(--s6-bg); color: var(--s6-text); }
+
+    .step-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .why-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .why-box strong {
+      color: var(--text);
+    }
+
+    .calc-box {
+      font-size: 0.91rem;
+      color: var(--text);
+    }
+
+    .calc-box ul {
+      padding-left: 18px;
+    }
+
+    .calc-box li + li {
+      margin-top: 4px;
+    }
+
+    .formula {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .result-bar {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .c1 .result-bar { background: var(--s1-soft); color: var(--s1-text); border: 1px solid var(--s1-border); }
+    .c2 .result-bar { background: var(--s2-soft); color: var(--s2-text); border: 1px solid var(--s2-border); }
+    .c3 .result-bar { background: var(--s3-soft); color: var(--s3-text); border: 1px solid var(--s3-border); }
+    .c4 .result-bar { background: var(--s4-soft); color: var(--s4-text); border: 1px solid var(--s4-border); }
+    .c5 .result-bar { background: var(--s5-soft); color: var(--s5-text); border: 1px solid var(--s5-border); }
+    .c6 .result-bar { background: var(--s6-soft); color: var(--s6-text); border: 1px solid var(--s6-border); }
+
+    /* Kapalı İskelet Adım */
+    .step-locked {
+      background: var(--surface-alt);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .step-locked:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    /* Tablolar */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-top: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      background: var(--surface);
+      min-width: 460px;
+    }
+
+    th, td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr.total-row td { font-weight: 800; background: var(--primary-soft); color: var(--text); }
+    tr.sub-row td { font-weight: 700; background: var(--surface-alt); }
+
+    /* Pratik / Canlı Hesaplama Kutusu */
+    .practice-drawer {
+      background: var(--surface-alt);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .practice-drawer.open { display: block; }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .practice-field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .practice-field input {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    /* Karşılaştırmalı Çubuk Grafik */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .bar-row-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 22px;
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      background: var(--border);
+    }
+
+    .bar-dig {
+      background: #059669;
+      color: #FFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: width 0.3s ease;
+    }
+
+    .bar-gug {
+      background: #2563EB;
+      color: #FFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: width 0.3s ease;
+    }
+
+    /* Kendim Çözeyim (Kontrol) Modu */
+    .self-test-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chk-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-alt);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .chk-row label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      min-width: 190px;
+    }
+
+    .chk-input {
+      width: 145px;
+      padding: 7px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+    }
+
+    .chk-fb {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .chk-fb.ok { display: inline-flex; background: var(--success-soft); color: var(--success); border: 1px solid var(--success-border); }
+    .chk-fb.no { display: inline-flex; background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+
+    /* PDF Haritası */
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-banner {
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .kbd-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
+
+    /* =========================================================================
+       Mobil & Yazdırma
+       ========================================================================= */
+    @media (max-width: 980px) {
+      .stats-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .split-layout { grid-template-columns: 1fr; }
+      .left-panel { position: static; }
+    }
+
+    @media (max-width: 560px) {
+      .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #FFF !important; color: #000 !important; }
+      .topbar-controls, .filter-strip, .stepper-bar, .segmented, .practice-drawer, .btn, .kbd-hint { display: none !important; }
+      .split-layout { grid-template-columns: 1fr !important; }
+      .left-panel { position: static !important; }
+      .step-locked { display: none !important; }
+      .step-card, .left-panel, .workspace-header { box-shadow: none !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Üst Bar -->
+    <header class="topbar">
+      <div class="topbar-main">
+        <div class="brand" onclick="showView('bank')" title="Soru Listesine Dön">
+          <span class="brand-tag">END307</span>
+          <span class="brand-title">Maliyet Muhasebesi • Adım Adım Çözüm Portalı</span>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="searchInput" class="search-input" placeholder="Soru, PDF, konu veya sayı ara..." />
+          </div>
+          <button class="btn" type="button" onclick="openRandomQuestion()">🎲 Rastgele Soru</button>
+          <button class="btn" id="btnMapView" type="button" onclick="showView(currentView === 'map' ? 'bank' : 'map')">🗺️ PDF Haritası</button>
+          <button class="btn" id="btnTheme" type="button" onclick="toggleTheme()">🌙 Koyu</button>
+          <button class="btn" type="button" onclick="window.print()">🖨️ Yazdır</button>
+        </div>
+      </div>
+
+      <!-- İstatistik Şeridi -->
+      <div class="stats-strip">
+        <div class="stat-item">
+          <span class="stat-label">Toplam PDF</span>
+          <span class="stat-val" id="statPdfs">12</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Doğrulanmış Soru</span>
+          <span class="stat-val" id="statTotal">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Çözülen</span>
+          <span class="stat-val" id="statSolved">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Favori</span>
+          <span class="stat-val" id="statFav">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">İlerleme (<span id="statPct">0%</span>)</span>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- GÖRÜNÜM 1: SORU BANKASI (LİSTE) -->
+    <section id="bankView">
+      <div class="filter-strip">
+        <div class="chips-wrap" id="pdfChips"></div>
+      </div>
+
+      <div id="h1Banner" class="info-banner" style="display:none;">
+        <strong>End307 h1.pdf — 0 Sayısal/Örnek Soru:</strong> Bu PDF ders tanıtımı, içerik ve değerlendirme esaslarını (%40 Arasınav, %60 Final) içermektedir; çözümlü örnek soru bulunmamaktadır.
+      </div>
+
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+
+    <!-- GÖRÜNÜM 2: PDF HARİTASI -->
+    <section id="mapView" style="display:none;">
+      <div class="map-grid" id="mapGrid"></div>
+    </section>
+
+    <!-- GÖRÜNÜM 3: SORU ÇALIŞMA EKRANI (SPLIT-SCREEN) -->
+    <section id="workspaceView" style="display:none;"></section>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. Yardımcı Fonksiyonlar & 5x5 Gauss Yok Etme
+       ========================================================================= */
+    function fmt(n, d = 2) {
+      return Number(n).toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    }
+
+    function solveLinear(A, b) {
+      const n = b.length;
+      const M = A.map((row, i) => [...row, b[i]]);
+      for (let i = 0; i < n; i++) {
+        let maxR = i;
+        for (let k = i + 1; k < n; k++) {
+          if (Math.abs(M[k][i]) > Math.abs(M[maxR][i])) maxR = k;
+        }
+        [M[i], M[maxR]] = [M[maxR], M[i]];
+        const piv = M[i][i];
+        if (Math.abs(piv) < 1e-12) return null;
+        for (let k = i + 1; k < n; k++) {
+          const f = M[k][i] / piv;
+          for (let j = i; j <= n; j++) M[k][j] -= f * M[i][j];
+        }
+      }
+      const x = new Array(n).fill(0);
+      for (let i = n - 1; i >= 0; i--) {
+        let s = M[i][n];
+        for (let j = i + 1; j < n; j++) s -= M[i][j] * x[j];
+        x[i] = s / M[i][i];
+      }
+      return x;
+    }
+
+    function hlSpan(stepIdx, text) {
+      return `<span class="hl" data-hl="${stepIdx}">${text}</span>`;
+    }
+
+    /* =========================================================================
+       2. PDF Meta Bilgileri (12 PDF)
+       ========================================================================= */
+    const PDF_META = [
+      { name: 'End307 h1.pdf', title: 'Giriş & Ders Değerlendirme', desc: '0 Sayısal/Örnek Soru — Ders Tanıtımı & Değerlendirme (%40 Arasınav, %60 Final).', bg: '#F1F5F9', color: '#475569' },
+      { name: 'END307 mali analiz 1.pdf', title: 'Dikey & Yatay Mali Analiz', desc: 'Grup/genel yüzdeler ve 2009–2010 karşılaştırmalı yorum.', bg: '#DBEAFE', color: '#1E40AF' },
+      { name: 'END307 rasyo analizi.pdf', title: 'Finansal Rasyo Analizi', desc: 'Cari oran, nakit, stok bağımlılık, kaldıraç ve finansman oranı.', bg: '#E0E7FF', color: '#3730A3' },
+      { name: 'h4.pdf', title: 'Maliyetlerin Sınıflandırılması', desc: 'Geçerli/geçersiz, ek/marjinal, yarı sabit ve fırsat maliyeti.', bg: '#FCE7F3', color: '#9D174D' },
+      { name: 'h5.pdf', title: 'Malzeme & Stok Yönetimi', desc: 'EOQ miktar indirimi ve FIFO/LIFO enflasyon etkisi.', bg: '#DCFCE7', color: '#166534' },
+      { name: 'h6.pdf', title: 'Stok Değerleme & Kusurlu İmalat', desc: 'Pazar fiyatına göre değerleme ve 1.000 kazak örneği.', bg: '#CCFBF1', color: '#115E59' },
+      { name: 'h7.pdf', title: 'İşçilik Maliyetleri & Bordro', desc: '⭐ Örnek 2 (Pratik Modlu), Örnek 1 ve fazla mesai ayrımı.', bg: '#FEF3C7', color: '#92400E' },
+      { name: 'h8.pdf', title: 'Primli Ücret Sistemleri', desc: 'Halsey (canlı kaydırıcılı), Taylor, Bedaux ve Kalite Primi.', bg: '#FFEDD5', color: '#9A3412' },
+      { name: 'h9.pdf', title: 'Amortisman Temelleri', desc: 'Doğru hat ve azalan bilanço yöntemleri.', bg: '#F3E8FF', color: '#6B21A8' },
+      { name: 'h10.pdf', title: 'Amortisman Uygulamaları', desc: 'SLM, DDBM, SVN sınırı ve 10 yıllık bowling salonu.', bg: '#EDE9FE', color: '#5B21B6' },
+      { name: 'h11.pdf', title: 'GİM Dağıtım Yöntemleri', desc: 'Kademeli, planlı ve canlı 5×5 Matematiksel dağıtım.', bg: '#CFFAFE', color: '#155E75' },
+      { name: 'h12.pdf', title: 'Kapasite & Maliyet Fonksiyonu', desc: 'En yüksek/en düşük noktalar, MYH ve kapasite türleri.', bg: '#FEE2E2', color: '#991B1B' }
+    ];
+
+    function pdfStyle(name) {
+      const m = PDF_META.find(p => p.name === name);
+      return m ? { bg: m.bg, color: m.color } : { bg: '#E2E8F0', color: '#334155' };
+    }
+
+    /* =========================================================================
+       3. Tüm 33 Doğrulanmış Soru (Her Biri Gerekçeli Adımlarla)
+       ========================================================================= */
+    const QUESTIONS = [
+      /* --- PDF 2: END307 mali analiz 1.pdf (2 Soru) --- */
+      {
+        id: 'mali-1',
+        pdf: 'END307 mali analiz 1.pdf',
+        type: 'Sayısal',
+        title: 'Dikey Analiz — Hazır Değerler Grup ve Genel Yüzdesi (2016)',
+        questionHTML: `<p>2016 yılı bilançosunda ${hlSpan(1, '10 Hazır Değerler = 100.000 TL')}, ${hlSpan(2, 'I. Dönen Varlıklar = 400.000 TL')} ve ${hlSpan(4, 'Aktif Toplamı = 1.000.000 TL')} olarak verilmiştir.</p><p><strong>İstenen:</strong> Hazır Değerler grubunun <em>grup yüzdesini</em> ve <em>genel yüzdesini</em> hesaplayınız.</p>`,
+        checks: [
+          { label: 'Grup Yüzdesi (%)', answer: 25, tol: 0.1 },
+          { label: 'Genel Yüzde (%)', answer: 10, tol: 0.1 }
+        ],
+        steps: [
+          {
+            title: 'Grup Yüzdesi Mantığı ve Formülü',
+            why: 'Dikey analizde bir kalemin kendi ana sınıfı (Dönen Varlıklar) içindeki payını görmek için grup yüzdesi kullanılır.',
+            body: `<p><span class="formula">Grup Yüzdesi = (Kalem Tutarı / Sınıf Toplamı) × 100</span></p>`,
+            result: 'Hazır Değerler → Dönen Varlıklar içinde oranlanacak'
+          },
+          {
+            title: 'Hazır Değerler Grup Yüzdesi',
+            why: '100.000 TL nakit ve benzeri varlığın 400.000 TL dönen varlık içindeki ağırlığı bulunur.',
+            body: `<p><span class="formula">100.000 / 400.000 = 0,25 → %25</span></p>`,
+            result: 'Grup Yüzdesi = %25'
+          },
+          {
+            title: 'Genel Yüzde Mantığı ve Formülü',
+            why: 'Aynı kalemin tüm bilanço büyüklüğü (Aktif Toplamı) içindeki payını ölçmek için genel yüzde hesaplanır.',
+            body: `<p><span class="formula">Genel Yüzde = (Kalem Tutarı / Aktif Toplamı) × 100</span></p>`,
+            result: 'Hazır Değerler → Aktif Toplamı içinde oranlanacak'
+          },
+          {
+            title: 'Hazır Değerler Genel Yüzdesi ve Yorum',
+            why: 'İşletmenin tüm varlıklarının ne kadarının en likit kalem olan hazır değerlerden oluştuğunu gösterir.',
+            body: `<p><span class="formula">100.000 / 1.000.000 = 0,10 → %10</span></p><p>Yorum: Aktiflerin %10\'u nakit ve benzeri hazır değerlerden oluşmaktadır.</p>`,
+            result: 'Genel Yüzde = %10'
+          }
+        ]
+      },
+      {
+        id: 'mali-2',
+        pdf: 'END307 mali analiz 1.pdf',
+        type: 'Kavramsal',
+        title: 'Karşılaştırmalı Tablolar (Yatay Analiz) — 2009–2010 Yorumlama Vakası',
+        questionHTML: `<p>2009–2010 döneminde ${hlSpan(3, 'net satışlarda %76 artış')}, ${hlSpan(3, 'satış indirimlerinde %180 artış')}; ${hlSpan(2, 'menkul kıymetlerde azalış')}, ${hlSpan(2, 'hazır değerlerde artış')}; ${hlSpan(4, 'satışların maliyetinin yüksek seyretmesi')} ve ${hlSpan(5, 'özkaynak artışının KVYK artışından yüksek olması')} gözlemlenmiştir.</p><p><em>Not:</em> PDF\'te ham tutar tablosu görsel olduğu için yalnızca doğrulanmış oran ve eğilimler yorumlanır.</p>`,
+        checks: [],
+        steps: [
+          {
+            title: 'Yatay Analiz Formülleri',
+            why: 'Yatay analiz iki dönem arasındaki eğilimi hem tutar hem yüzde olarak ölçerek büyüme hızını kıyaslamayı sağlar.',
+            body: `<p><span class="formula">Değişim Tutarı = Cari Dönem − Önceki Dönem</span><br><span class="formula">Yatay % = (Değişim Tutarı / Önceki Dönem) × 100</span></p>`,
+            result: 'Artış/azalış hızı baz yıla göre ölçülür'
+          },
+          {
+            title: 'Menkul Kıymet ve Nakit İlişkisi',
+            why: 'Menkul kıymetlerin azalırken hazır değerlerin artması, geçici yatırımların nakde çevrildiğini gösterir.',
+            body: `<p>Bu hareket olağan bir likidite yönetimidir; tek başına olumsuz yorumlanmaz.</p>`,
+            result: 'Likidite artışı doğal karşılanır'
+          },
+          {
+            title: 'Satışlar (%76) ve İndirimler (%180) Analizi',
+            why: 'Satış indirimlerinin net satışlardan çok daha hızlı büyümesi, fiyatlama veya kalite/iade sorunlarına işaret edebilir.',
+            body: `<p>%180 indirim artışı &gt; %76 satış artışı olduğundan iskonto ve iade sebepleri araştırılmalıdır.</p>`,
+            result: 'Uyarı: İndirim artış hızı satışların 2,4 katı'
+          },
+          {
+            title: 'Satışların Maliyeti ve Faaliyet Giderleri Uyarısı',
+            why: 'SMM yüksek seyrettiğinde brüt satış kârı marjı baskılanır ve faaliyet giderleri kârlılığı düşürür.',
+            body: `<p>DİMM, direkt işçilik ve GİM kalemleri ayrıntılı incelenerek maliyet artışının kaynağı bulunmalıdır.</p>`,
+            result: 'Brüt kârlılık için SMM denetimi şart'
+          },
+          {
+            title: 'Özkaynak / KVYK ve Kredi Gücü Yorumu',
+            why: 'Özkaynak artış hızının kısa vadeli yabancı kaynaklardan yüksek olması mali bağımsızlığı güçlendirir.',
+            body: `<p>İşletmenin borç ödeme ve kredi bulma kapasitesi olumlu yönde desteklenmiş olur.</p>`,
+            result: 'Mali yapı: Olumlu güçlenme'
+          }
+        ]
+      },
+
+      /* --- PDF 3: END307 rasyo analizi.pdf (5 Soru) --- */
+      {
+        id: 'rasyo-1',
+        pdf: 'END307 rasyo analizi.pdf',
+        type: 'Sayısal',
+        title: 'Cari Oran ile Kısa Vadeli Yabancı Kaynak Bulma',
+        questionHTML: `<p>Bir işletmenin ${hlSpan(3, 'cari oranı = 2')}, ${hlSpan(1, 'aktif toplamı = 10.000 TL')} ve ${hlSpan(2, 'duran varlıkları = 4.000 TL')} olduğuna göre kısa vadeli yabancı kaynaklar (KVYK) kaç TL\'dir?</p>`,
+        checks: [{ label: 'KVYK (TL)', answer: 3000, tol: 1 }],
+        steps: [
+          {
+            title: 'Bilanço Temel Eşitliği',
+            why: 'Cari oranda Dönen Varlıklar gerekir; ancak soruda Aktif ve Duran Varlıklar verildiği için önce eşitlik kurulur.',
+            body: `<p><span class="formula">Aktif Toplamı = Dönen Varlıklar + Duran Varlıklar</span></p>`,
+            result: 'DV = Aktif − Duran'
+          },
+          {
+            title: 'Dönen Varlıkların Hesaplanması',
+            why: 'Toplam aktiflerden duran varlıklar çıkarılarak 1 yıl içinde nakde dönecek varlıklar bulunur.',
+            body: `<p><span class="formula">DV = 10.000 − 4.000 = 6.000 TL</span></p>`,
+            result: 'Dönen Varlıklar = 6.000 TL'
+          },
+          {
+            title: 'Cari Oran Denklemi',
+            why: 'Cari oran, dönen varlıkların kısa vadeli borçları kaç kat karşıladığını ölçer.',
+            body: `<p><span class="formula">Cari Oran = DV / KVYK = 2</span></p>`,
+            result: '6.000 / KVYK = 2'
+          },
+          {
+            title: 'KVYK Sonucu ve Eşik Yorumu',
+            why: 'Genel kabulde cari oranın 2,00 olması kısa vadeli borç ödeme gücünün sağlıklı olduğunu gösterir.',
+            body: `<p><span class="formula">KVYK = 6.000 / 2 = 3.000 TL</span></p>`,
+            result: 'KVYK = 3.000 TL (İdeal eşik: 2,00)'
+          }
+        ]
+      },
+      {
+        id: 'rasyo-2',
+        pdf: 'END307 rasyo analizi.pdf',
+        type: 'Sayısal',
+        title: 'Nakit Oranı (Disponibilite Oranı) Hesaplama',
+        questionHTML: `<p>${hlSpan(2, 'Hazır değerler = 36.000 TL')}, ${hlSpan(2, 'Menkul kıymetler = 24.000 TL')} ve KVYK bileşenleri ${hlSpan(3, '42.000 TL + 28.000 TL')} ise nakit oranını hesaplayınız.</p>`,
+        checks: [{ label: 'Nakit Oranı', answer: 0.86, tol: 0.01 }],
+        steps: [
+          {
+            title: 'Likidite Mantığı',
+            why: 'Nakit oranı, işletmenin hiçbir satış yapmadan ve alacak tahsil etmeden kısa vadeli borçlarını ödeyebilme gücünü ölçer.',
+            body: `<p><span class="formula">Nakit Oranı = (Hazır Değerler + Menkul Kıymetler) / KVYK</span></p>`,
+            result: 'En katı likidite ölçütü'
+          },
+          {
+            title: 'Pay (Hazır + Menkul Kıymetler)',
+            why: 'Nakit ve nakde en hızlı dönebilen menkul kıymetler toplanır.',
+            body: `<p><span class="formula">36.000 + 24.000 = 60.000 TL</span></p>`,
+            result: 'Pay = 60.000 TL'
+          },
+          {
+            title: 'Payda (Toplam KVYK)',
+            why: 'Kısa vadeli yabancı kaynakların tüm bileşenleri toplanır.',
+            body: `<p><span class="formula">42.000 + 28.000 = 70.000 TL</span></p>`,
+            result: 'KVYK = 70.000 TL'
+          },
+          {
+            title: 'Oran ve Yorum',
+            why: '1,00 eşiği tam ödeme gücünü temsil eder; altındaki değerler nakit tamponunun sınırlı olduğunu gösterir.',
+            body: `<p><span class="formula">60.000 / 70.000 ≈ 0,86</span></p>`,
+            result: 'Nakit Oranı ≈ 0,86 (< 1,00)'
+          }
+        ]
+      },
+      {
+        id: 'rasyo-3',
+        pdf: 'END307 rasyo analizi.pdf',
+        type: 'Sayısal',
+        title: 'Stok Bağımlılık Oranı Hesaplama ve Yorumlama',
+        questionHTML: `<p>${hlSpan(3, 'KVYK = 60.000 TL')}, ${hlSpan(2, 'Hazır Değerler = 12.000 TL')}, ${hlSpan(2, 'Menkul Kıymetler = 8.000 TL')} ve ${hlSpan(4, 'Stoklar = 120.000 TL')} olarak verilmiştir. Stok bağımlılık oranını bulunuz.</p>`,
+        checks: [{ label: 'Stok Bağımlılık Oranı', answer: 0.33, tol: 0.01 }],
+        steps: [
+          {
+            title: 'Neden Kullanılır?',
+            why: 'Asit-test oranı 1\'in altındayken kısa vadeli borçları kapatmak için stokların yüzde kaçının satılması gerektiğini gösterir.',
+            body: `<p><span class="formula">Oran = [KVYK − (Hazır Değerler + MK)] / Stoklar</span></p>`,
+            result: 'Borç ödeme için stok satış ihtiyacı'
+          },
+          {
+            title: 'Anlık Nakit Karşılığı',
+            why: 'Elde zaten mevcut olan hazır değer ve menkul kıymetler toplam borçtan düşülür.',
+            body: `<p><span class="formula">12.000 + 8.000 = 20.000 TL</span></p>`,
+            result: 'Hazır + MK = 20.000 TL'
+          },
+          {
+            title: 'Karşılanamayan KVYK',
+            why: 'Sadece nakitle ödenemeyen açık kısım stoklara bağımlı tutardır.',
+            body: `<p><span class="formula">60.000 − 20.000 = 40.000 TL</span></p>`,
+            result: 'Açık = 40.000 TL'
+          },
+          {
+            title: 'Oran ve Yorum',
+            why: 'Açık tutarın toplam stoklara bölünmesi gereken minimum satış oranını verir.',
+            body: `<p><span class="formula">40.000 / 120.000 ≈ 0,33 (%33)</span></p>`,
+            result: 'Stokların en az %33\'ü satılmalı'
+          }
+        ]
+      },
+      {
+        id: 'rasyo-4',
+        pdf: 'END307 rasyo analizi.pdf',
+        type: 'Sayısal',
+        title: 'Kaldıraç Oranı Üzerinden Bilinmeyen (X) Bulma',
+        questionHTML: `<p>İşletmenin ${hlSpan(1, 'kaldıraç oranı = 0,80')}, ${hlSpan(2, 'aktif toplamı = 800 + X')} ve ${hlSpan(2, 'öz kaynakları = 360 TL')} olduğuna göre <strong>X</strong> kaç TL\'dir?</p>`,
+        checks: [{ label: 'X (TL)', answer: 1000, tol: 1 }],
+        steps: [
+          {
+            title: 'Kaldıraç Oranı Formülü',
+            why: 'Kaldıraç oranı varlıkların yüzde kaçının yabancı kaynakla (borçla) finanse edildiğini ölçer.',
+            body: `<p><span class="formula">Kaldıraç Oranı = Yabancı Kaynaklar / Aktif Toplamı = 0,80</span></p>`,
+            result: 'YK = Aktif − Öz Kaynak'
+          },
+          {
+            title: 'Denklemin Kurulması',
+            why: 'Yabancı kaynaklar doğrudan verilmediğinden Aktif − Öz Kaynak olarak yazılır.',
+            body: `<p><span class="formula">(800 + X − 360) / (800 + X) = 0,80</span></p>`,
+            result: '(440 + X) / (800 + X) = 0,80'
+          },
+          {
+            title: 'Sadeleştirme',
+            why: 'Payda karşı tarafa çarpım olarak geçirilip X terimleri bir tarafa toplanır.',
+            body: `<p><span class="formula">440 + X = 640 + 0,80X → 0,20X = 200</span></p>`,
+            result: '0,20X = 200'
+          },
+          {
+            title: 'Çözüm ve Kontrol',
+            why: 'Bulunan X değeri denklemde yerine konarak 0,80 oranı doğrulanır.',
+            body: `<p><span class="formula">X = 200 / 0,20 = 1.000 TL</span><br>Kontrol: (1.800 − 360) / 1.800 = 1.440 / 1.800 = 0,80 ✓</p>`,
+            result: 'X = 1.000 TL'
+          }
+        ]
+      },
+      {
+        id: 'rasyo-5',
+        pdf: 'END307 rasyo analizi.pdf',
+        type: 'Sayısal',
+        title: 'Finansman Oranı Hesaplama ve Bağımsızlık Yorumu',
+        questionHTML: `<p>${hlSpan(2, 'Öz kaynaklar = 360 TL')}, KVYK ve UVYK toplamı ${hlSpan(2, '800 + 640 = 1.440 TL')} olan işletmenin finansman oranını hesaplayıp yorumlayınız.</p>`,
+        checks: [{ label: 'Finansman Oranı', answer: 0.25, tol: 0.01 }],
+        steps: [
+          {
+            title: 'Finansman Oranı Formülü',
+            why: 'İşletmenin kendi öz kaynakları ile toplam borçları arasındaki dengeyi ve mali bağımsızlığı ölçer.',
+            body: `<p><span class="formula">Finansman Oranı = Öz Kaynaklar / (KVYK + UVYK)</span></p>`,
+            result: 'İdeal eşik: ≥ 1,00'
+          },
+          {
+            title: 'Hesaplama',
+            why: 'Öz kaynaklar toplam yabancı kaynağa bölünür.',
+            body: `<p><span class="formula">360 / (800 + 640) = 360 / 1.440 = 0,25 (%25)</span></p>`,
+            result: 'Finansman Oranı = 0,25'
+          },
+          {
+            title: 'Bağımsızlık Yorumu',
+            why: 'Oranın 1,00\'in çok altında olması finansman yükünün büyük ölçüde alacaklılarda olduğunu gösterir.',
+            body: `<p>Mali bağımsızlık düşüktür; işletme ağırlıklı olarak üçüncü kişilerin kaynaklarıyla finanse edilmektedir.</p>`,
+            result: 'Düşük mali bağımsızlık'
+          }
+        ]
+      },
+
+      /* --- PDF 4: h4.pdf (4 Soru) --- */
+      {
+        id: 'h4-1',
+        pdf: 'h4.pdf',
+        type: 'Tablo/Matris',
+        title: 'Geçerli vs Geçersiz Maliyet — Atölye Yeniden Düzenleme Kararı',
+        questionHTML: `<p>Bir işletme mevcut atölyesini yeniden düzenlemek istemektedir. Saat ücretlerinde değişiklik öngörülmemektedir.</p><div class="table-wrap"><table><thead><tr><th>Birim Başına (YTL)</th><th class="num">Mevcut</th><th class="num">Yeniden Düzenleme</th></tr></thead><tbody><tr><td>${hlSpan(2, 'Dolaysız işçilik')}</td><td class="num">${hlSpan(2, '10')}</td><td class="num">${hlSpan(2, '15')}</td></tr><tr><td>${hlSpan(3, 'Dolaysız maddeler')}</td><td class="num">${hlSpan(3, '20')}</td><td class="num">${hlSpan(3, '20')}</td></tr></tbody></table></div>`,
+        checks: [],
+        steps: [
+          {
+            title: 'Geçerli / Geçersiz Maliyet Tanımı',
+            why: 'Yönetim kararlarında sadece geleceğe dönük ve alternatifler arasında <strong>farklılaşan</strong> maliyetler dikkate alınır.',
+            body: `<p>Aynı kalan veya geçmişte gerçekleşmiş (batık) maliyetlerin karar üzerine etkisi yoktur.</p>`,
+            result: 'Kriter: Gelecek + Farklılaşma'
+          },
+          {
+            title: 'Dolaysız İşçilik İncelemesi',
+            why: 'İki alternatif arasında birim başına maliyet değiştiği için karar sonucunu doğrudan etkiler.',
+            body: `<p><span class="formula">15 − 10 = +5 YTL/birim fark</span></p>`,
+            result: 'Dolaysız İşçilik → GEÇERLİ'
+          },
+          {
+            title: 'Dolaysız Maddeler İncelemesi',
+            why: 'Her iki seçenekte de birim başına 20 YTL olduğundan alternatif seçimini değiştirmez.',
+            body: `<p><span class="formula">20 − 20 = 0 YTL fark</span></p>`,
+            result: 'Dolaysız Maddeler → GEÇERSİZ'
+          },
+          {
+            title: 'Karar Özeti ve Batık Maliyet Notu',
+            why: 'Benzer şekilde geçmişte alınmış makinelerin defter değerleri (batık maliyet) de karar dışı tutulur.',
+            body: `<p>Atölye kararında yalnızca işçilikteki <strong>5 YTL</strong>\'lik fark analiz edilmelidir.</p>`,
+            result: 'Karara etki eden tek kalem: +5 YTL işçilik'
+          }
+        ]
+      },
+      {
+        id: 'h4-2',
+        pdf: 'h4.pdf',
+        type: 'Sayısal',
+        title: 'Ek Maliyet ve Marjinal Maliyet Hesaplama',
+        questionHTML: `<p>${hlSpan(2, 'A makinesi yıllık bakım = 3.000 TL')}, ${hlSpan(2, 'B makinesi = 2.500 TL')}\'dir. Ayrıca üretim ${hlSpan(4, '1.000 birimden 1.001 birime')} çıkınca maliyet ${hlSpan(4, '2 TL\'den 2,2 TL\'ye')} yükselmektedir.</p>`,
+        checks: [
+          { label: 'A Ek Maliyet (TL)', answer: 500, tol: 1 },
+          { label: 'Marjinal Maliyet (TL)', answer: 0.2, tol: 0.01 }
+        ],
+        steps: [
+          {
+            title: 'Ek Maliyet Tanımı',
+            why: 'İki farklı karar alternatifi seçildiğinde oluşan toplam maliyet farkını ifade eder.',
+            body: `<p><span class="formula">Ek Maliyet = Seçilen Alternatif − Diğer Alternatif</span></p>`,
+            result: 'Alternatifler arası fark'
+          },
+          {
+            title: 'A ve B Makineleri Ek Bakım Maliyeti',
+            why: 'A seçilirse B\'ye göre ek yük, B seçilirse tasarruf doğar.',
+            body: `<p>A için: <span class="formula">3.000 − 2.500 = +500 TL</span><br>B için: <span class="formula">2.500 − 3.000 = −500 TL</span></p>`,
+            result: 'A: +500 TL | B: −500 TL'
+          },
+          {
+            title: 'Marjinal Maliyet Tanımı',
+            why: 'Üretim miktarını yalnızca 1 birim artırmanın getirdiği ek maliyettir.',
+            body: `<p><span class="formula">MC = ΔTM / ΔQ</span></p>`,
+            result: '1 birimlik artış maliyeti'
+          },
+          {
+            title: 'Marjinal Maliyet Hesabı',
+            why: '1.001. birimin maliyete eklediği tutar doğrudan fark alınarak bulunur.',
+            body: `<p><span class="formula">2,2 − 2,0 = 0,2 TL/birim</span></p>`,
+            result: 'Marjinal Maliyet = 0,2 TL/birim'
+          }
+        ]
+      },
+      {
+        id: 'h4-3',
+        pdf: 'h4.pdf',
+        type: 'Sayısal',
+        title: 'Yarı Sabit (Basamaklı) Maliyet ve Normal Bölge Eğimi',
+        questionHTML: `<p>Bir işçi ${hlSpan(2, 'saatte en fazla 5 birim')} üretebiliyor ve ücreti ${hlSpan(2, '20 TL/saat')}. Ayrıca dar basamaklı yarı sabit gider grafiğinde normal faaliyet bölgesi ${hlSpan(4, 'x1 = 2.500 adet (y1 = 7.500 TL)')} ile ${hlSpan(4, 'x2 = 5.000 adet (y2 = 15.000 TL)')} arasındadır.</p>`,
+        checks: [{ label: 'Normal Bölge Eğimi (TL/adet)', answer: 3, tol: 0.05 }],
+        steps: [
+          {
+            title: 'Üretim Faktörü Bölünmezliği',
+            why: 'Yarım işçi çalıştırılamadığı için kapasite sınırı aşıldığında maliyet basamak şeklinde sıçrar.',
+            body: `<p>Her 5 birimlik üretim kapasitesi için 1 tam işçi ücreti eklenir.</p>`,
+            result: 'Basamaklı maliyet yapısı'
+          },
+          {
+            title: 'İşçilik Basamak Aralıkları',
+            why: '6. birime geçildiğinde 2. işçiye ihtiyaç duyulur.',
+            body: `<p>0–5 birim: <strong>20 TL/saat</strong> (1 işçi)<br>6–10 birim: <strong>40 TL/saat</strong> (2 işçi)</p>`,
+            result: '6–10 birim = 40 TL/saat'
+          },
+          {
+            title: 'Normal Bölgede Doğrusal Eğim',
+            why: 'Dar basamaklı giderler normal faaliyet bölgesinde yaklaşık doğrusal (değişken) olarak modellenebilir.',
+            body: `<p><span class="formula">Eğim = (y2 − y1) / (x2 − x1)</span></p>`,
+            result: 'Δy / Δx uygulanacak'
+          },
+          {
+            title: 'Eğim Hesabı',
+            why: '7.500 TL\'lik gider artışının 2.500 adetlik üretim artışına oranı birim değişken maliyeti verir.',
+            body: `<p><span class="formula">(15.000 − 7.500) / (5.000 − 2.500) = 7.500 / 2.500 = 3 TL/adet</span></p>`,
+            result: 'Eğim = 3 TL/adet'
+          }
+        ]
+      },
+      {
+        id: 'h4-4',
+        pdf: 'h4.pdf',
+        type: 'Kavramsal',
+        title: 'Fırsat Maliyeti ve Ekonomik Kâr Mantığı',
+        questionHTML: `<p>Bir işletme ${hlSpan(2, 'fabrika ek binasının bir kısmını depo olarak kullanmak')} ile ${hlSpan(2, 'kiraya vermek')} arasında seçim yapacaktır.</p>`,
+        checks: [],
+        steps: [
+          {
+            title: 'Fırsat Maliyeti Tanımı',
+            why: 'Bir kaynak sınırlı olduğundan bir seçeneği tercih etmek diğerinin net yararından vazgeçmek demektir.',
+            body: `<p>Seçilmemiş en iyi alternatifin mahrum kalınan net yararı <strong>fırsat maliyetidir</strong>.</p>`,
+            result: 'Vazgeçilen en iyi alternatifin getirisi'
+          },
+          {
+            title: 'Depo Seçeneğinin Fırsat Maliyeti',
+            why: 'Bina depo yapıldığında dışarıdan elde edilebilecek kira geliri kaybedilir.',
+            body: `<p>Depo olarak kullanmanın fırsat maliyeti = <strong>Vazgeçilen kira geliri</strong>.</p>`,
+            result: 'Fırsat maliyeti = Kira geliri'
+          },
+          {
+            title: 'Ekonomik Kâr Kriteri',
+            why: 'Muhasebe kârına ek olarak fırsat maliyeti de düşüldüğünde gerçek karar kârlılığı ortaya çıkar.',
+            body: `<p>Doğru karar, <strong>ekonomik kârı pozitif</strong> olan alternatifin seçilmesidir.</p>`,
+            result: 'Ekonomik kâr &gt; 0 olmalı'
+          }
+        ]
+      },
+
+      /* --- PDF 5: h5.pdf (2 Soru) --- */
+      {
+        id: 'h5-1',
+        pdf: 'h5.pdf',
+        type: 'Sayısal',
+        title: 'Miktar İndirimi ve Kaybedilen Yıllık İndirim (EOQ)',
+        questionHTML: `<p>Yıllık talep ${hlSpan(3, '4.000 birim')}\'dir. 1.000 birimlik alımda birim maliyet ${hlSpan(2, '68.600 TL')}, indirimli 2.000 birimlik alımda ${hlSpan(2, '66.500 TL')}\'dir.</p><p><em>Not:</em> Sipariş/stoklama maliyeti PDF görselinde olduğundan yalnızca doğrulanmış indirim farkı hesaplanır.</p>`,
+        checks: [{ label: 'Kaybedilen Yıllık İndirim (TL)', answer: 8400000, tol: 100 }],
+        steps: [
+          {
+            title: 'Neden Miktar İndirimi İncelenir?',
+            why: 'Klasik EOQ sabit fiyat varsayar; büyük partide birim fiyat düşüyorsa ek stoklama maliyeti ile indirim kazancı kıyaslanmalıdır.',
+            body: `<p>Küçük partide alım yapmanın fırsat maliyeti kaybedilen yıllık indirim tutarıdır.</p>`,
+            result: 'İndirim kazancı vs stoklama maliyeti'
+          },
+          {
+            title: 'Birim Fiyat Farkı',
+            why: 'Her bir birim için kaçırılan indirim tutarı hesaplanır.',
+            body: `<p><span class="formula">68.600 − 66.500 = 2.100 TL/birim</span></p>`,
+            result: 'Birim fark = 2.100 TL'
+          },
+          {
+            title: 'Kaybedilen Yıllık Miktar İndirimi',
+            why: 'Birim indirim yıllık toplam talep ile çarpılarak toplam etki bulunur.',
+            body: `<p><span class="formula">4.000 × 2.100 = 8.400.000 TL</span><br>Sonuç: İndirim etkisiyle EOQ <strong>2.000 birime</strong> yükselir.</p>`,
+            result: 'Kayıp = 8.400.000 TL'
+          }
+        ]
+      },
+      {
+        id: 'h5-2',
+        pdf: 'h5.pdf',
+        type: 'Sayısal',
+        title: 'FIFO / LIFO / Ortalama — Stok Değerleme Açılış Verisi ve Enflasyon Etkisi',
+        questionHTML: `<p>A işletmesinin X malzemesinde 1 Haziran açılış stoku ${hlSpan(1, '210 birim × 200 TL')}\'dir. (PDF\'teki aylık alım/çıkış tablosu görsel olduğu için sayılar uydurulmamıştır.)</p>`,
+        checks: [{ label: 'Açılış Stok Değeri (TL)', answer: 42000, tol: 1 }],
+        steps: [
+          {
+            title: 'Açılış Stok Değerinin Hesaplanması',
+            why: 'Her stok kartı dönem başı miktar ve birim maliyetin çarpımıyla başlatılır.',
+            body: `<p><span class="formula">210 × 200 = 42.000 TL</span></p>`,
+            result: 'Açılış Stoku = 42.000 TL'
+          },
+          {
+            title: 'FIFO ve Fiyat Artışı (Enflasyon) Etkisi',
+            why: 'FIFO\'da üretime en eski (düşük maliyetli) partiler verildiği için maliyetler düşük, kâr yüksek görünür.',
+            body: `<p>Bu durum <strong>fiktif (hayali) kâr</strong> ve aşırı vergi yükü doğurabilir.</p>`,
+            result: 'Enflasyonda FIFO → Yüksek kâr / Yüksek vergi'
+          },
+          {
+            title: 'Fiyat Düşüşü ve Yöntem Seçimi',
+            why: 'Fiyatlar düşerken tam tersi etki görülür; seçilen yöntem tutarlılık ilkesi gereği dönemler arası korunmalıdır.',
+            body: `<p>LIFO cari maliyetleri üretime yansıtarak enflasyonda daha gerçekçi kâr sunar.</p>`,
+            result: 'Yöntem seçimi kârlılığı ve vergiyi etkiler'
+          }
+        ]
+      },
+
+      /* --- PDF 6: h6.pdf (2 Soru) --- */
+      {
+        id: 'h6-1',
+        pdf: 'h6.pdf',
+        type: 'Sayısal',
+        title: 'Pazar Fiyatına (İkame Maliyetine) Göre Stok Değerleme',
+        questionHTML: `<p>Dönem sonu stok maliyeti ${hlSpan(2, '320.000 TL')}, cari piyasa (ikame) maliyeti ise ${hlSpan(2, '280.000 TL')} olarak tespit edilmiştir.</p>`,
+        checks: [{ label: 'Değer Kaybı Farkı (TL)', answer: 40000, tol: 1 }],
+        steps: [
+          {
+            title: 'İhtiyatlılık Kuralı',
+            why: 'Stokların bilançoda olduğundan yüksek gösterilmesini önlemek için maliyet ve piyasa değerinden <strong>düşük olanı</strong> seçilir.',
+            body: `<p><span class="formula">Değerleme Tutarı = min(Maliyet, İkame Maliyeti)</span></p>`,
+            result: 'Düşük olanı seçme kuralı'
+          },
+          {
+            title: 'Karşılaştırma',
+            why: 'İkame değeri maliyetin altında olduğu için stokta değer düşüklüğü vardır.',
+            body: `<p><span class="formula">280.000 &lt; 320.000 ⇒ 280.000 TL esas alınır</span></p>`,
+            result: 'Esas değer = 280.000 TL'
+          },
+          {
+            title: 'Değer Kaybı Farkı',
+            why: 'Aradaki düşüş dönemin maliyetine/giderine yansıtılır.',
+            body: `<p><span class="formula">320.000 − 280.000 = 40.000 TL</span></p>`,
+            result: 'Değer kaybı = 40.000 TL'
+          },
+          {
+            title: 'VUK Md. 274 Hatırlatması',
+            why: 'Vergi Usul Kanunu\'na göre emsal bedel uygulaması için belirgin düşüş eşiği dikkate alınır.',
+            body: `<p>Piyasa fiyatı maliyetin <strong>%10 veya daha fazla</strong> altına düşerse emsal bedel ile değerleme yapılabilir.</p>`,
+            result: '40.000 / 320.000 = %12,5 (≥ %10)'
+          }
+        ]
+      },
+      {
+        id: 'h6-2',
+        pdf: 'h6.pdf',
+        type: 'Sayısal',
+        title: 'Kusurlu İmalat — 1.000 Kazak Uygulaması',
+        questionHTML: `<p>Toplam maliyet ${hlSpan(1, '145.000.000 TL')}, üretilen ${hlSpan(1, '1.000 adet kazak')}\'tır. ${hlSpan(2, '80 adet')} kusurlu kazak ikinci kaliteye ayrılıp satış fiyatı ${hlSpan(2, '100.000 TL')} tespit edilmiştir.</p>`,
+        checks: [
+          { label: 'Toplu Birim Maliyet (TL)', answer: 145000, tol: 10 },
+          { label: '2. Kalite Toplam Değer (TL)', answer: 8000000, tol: 100 }
+        ],
+        steps: [
+          {
+            title: 'Toplu Birim Maliyet',
+            why: 'Sağlam ve kusurlu ayrımı yapılmadan önceki ortalama üretim maliyetini verir.',
+            body: `<p><span class="formula">145.000.000 / 1.000 = 145.000 TL/kazak</span></p>`,
+            result: 'Birim maliyet = 145.000 TL'
+          },
+          {
+            title: 'İkinci Kalite Kazakların Toplam Değeri',
+            why: 'Kusurlu ürünler net satış değerleri (100.000 TL) üzerinden stoklara alınır.',
+            body: `<p><span class="formula">80 × 100.000 = 8.000.000 TL</span></p>`,
+            result: '2. kalite toplam = 8.000.000 TL'
+          },
+          {
+            title: 'Oluşan Değer Kaybı',
+            why: 'Birim maliyet ile ikinci kalite satış fiyatı arasındaki fark kusur kaybıdır.',
+            body: `<p><span class="formula">80 × (145.000 − 100.000) = 80 × 45.000 = 3.600.000 TL</span></p>`,
+            result: 'Değer kaybı = 3.600.000 TL'
+          },
+          {
+            title: 'Muhasebe Mantığı',
+            why: 'Değer kaybı kusurlu partinin nedenine göre sağlam mamullere veya Genel İmalat Maliyetlerine (GİM) yüklenir.',
+            body: `<p>Sağlam 920 kazak kalan maliyeti (137.000.000 TL) üstlenir.</p>`,
+            result: 'Kayıp kontrol altında izlenir'
+          }
+        ]
+      },
+
+      /* --- PDF 7: h7.pdf (3 Soru — BAŞROL ÖRNEK 2) --- */
+      {
+        id: 'h7-1',
+        pdf: 'h7.pdf',
+        type: 'Yevmiye',
+        starred: true,
+        isPracticeExample2: true,
+        title: '⭐ Örnek 2: XYZ İşletmesi İşçilik Maliyetleri, Bordro & Yevmiye',
+        questionHTML: '', // Dinamik pratik fonksiyonu üretecek
+        checks: [
+          { label: '720 DİG (1. Şık, TL)', answer: 6666.24, tol: 0.1 },
+          { label: '730 GÜG (1. Şık, TL)', answer: 5116.16, tol: 0.1 },
+          { label: 'Net Ödenecek Ücret (TL)', answer: 7574.40, tol: 0.1 }
+        ],
+        steps: [] // Dinamik pratik fonksiyonu üretecek
+      },
+      {
+        id: 'h7-2',
+        pdf: 'h7.pdf',
+        type: 'Yevmiye',
+        title: 'Örnek 1: Ocak Ayı Ücret Bordrosu Tahakkuk Kaydı (MTL)',
+        questionHTML: `<p>Brüt ücret = ${hlSpan(1, '800 MTL')}, SGK işçi = ${hlSpan(2, '80')}, GV stopajı = ${hlSpan(2, '144')}, Damga vergisi = ${hlSpan(2, '21,6')}, Sendika aidatı = ${hlSpan(2, '40')}, SGK işveren = ${hlSpan(1, '96 MTL')}\'dir. Toplam maliyetin ${hlSpan(4, '600 MTL\'si dolaysız')}, ${hlSpan(4, '296 MTL\'si dolaylıdır')}.</p>`,
+        checks: [{ label: 'Net Ücret (MTL)', answer: 514.4, tol: 0.1 }],
+        steps: [
+          {
+            title: 'Toplam İşveren Maliyeti',
+            why: 'İşletmenin katlandığı toplam işçilik maliyeti brüt ücrete işveren SGK payının eklenmesiyle bulunur.',
+            body: `<p><span class="formula">800 + 96 = 896 MTL</span></p>`,
+            result: 'Toplam Borç = 896 MTL'
+          },
+          {
+            title: 'Toplam Kesinti ve Net Ücret',
+            why: 'İşçinin brüt ücretinden yasal ve sendikal kesintiler düşülerek ödenecek net tutar bulunur.',
+            body: `<p>Kesintiler: <span class="formula">80 + 144 + 21,6 + 40 = 285,6 MTL</span><br>Net Ücret: <span class="formula">800 − 285,6 = 514,4 MTL</span></p>`,
+            result: 'Net Ücret = 514,4 MTL'
+          },
+          {
+            title: 'Ödenecek SGK Toplamı',
+            why: 'SGK\'ya ödenecek tutar işçi ve işveren paylarının toplamıdır.',
+            body: `<p><span class="formula">80 + 96 = 176 MTL</span></p>`,
+            result: '361 SGK = 176 MTL'
+          },
+          {
+            title: 'Tahakkuk Yevmiye Kaydı',
+            why: 'Çift taraflı kayıt kuralı gereği borç ve alacak toplamları birebir eşit olmalıdır.',
+            body: `<div class="table-wrap"><table><thead><tr><th>Hesap</th><th class="num">Borç (MTL)</th><th class="num">Alacak (MTL)</th></tr></thead><tbody><tr><td>720 Direkt İşçilik Giderleri</td><td class="num">600,0</td><td class="num">—</td></tr><tr><td>730 Genel Üretim Giderleri</td><td class="num">296,0</td><td class="num">—</td></tr><tr><td>335 Personele Borçlar</td><td class="num">—</td><td class="num">514,4</td></tr><tr><td>360 Ödenecek Vergi (144 + 21,6)</td><td class="num">—</td><td class="num">165,6</td></tr><tr><td>361 Ödenecek SGK (80 + 96)</td><td class="num">—</td><td class="num">176,0</td></tr><tr><td>369 Sendika Aidatı</td><td class="num">—</td><td class="num">40,0</td></tr><tr class="total-row"><td>TOPLAM</td><td class="num">896,0</td><td class="num">896,0</td></tr></tbody></table></div>`,
+            result: 'Denklik Kontrolü: 896,0 = 896,0 ✓'
+          }
+        ]
+      },
+      {
+        id: 'h7-3',
+        pdf: 'h7.pdf',
+        type: 'Sayısal',
+        title: 'Hafta İçi Fazla Çalışma Ayrımı (20 TL/saat, 10 saat)',
+        questionHTML: `<p>Saat ücreti ${hlSpan(1, '20 TL')}, günlük normal süre ${hlSpan(1, '8 saat')} ve hafta içi fiili çalışma ${hlSpan(2, '10 saattir')}.</p>`,
+        checks: [{ label: 'Toplam Günlük Ücret (TL)', answer: 220, tol: 0.1 }],
+        steps: [
+          {
+            title: 'Normal Çalışma Ücreti',
+            why: '8 saatlik normal mesai doğrudan kök saat ücreti ile çarpılır.',
+            body: `<p><span class="formula">8 × 20 = 160 TL</span></p>`,
+            result: 'Normal Ücret = 160 TL'
+          },
+          {
+            title: 'Fazla Mesai Kök Ücreti',
+            why: '2 saatlik fazla çalışmanın temel (kök) kısmı her zaman direkt işçiliktir.',
+            body: `<p><span class="formula">2 × 20 = 40 TL</span></p>`,
+            result: 'Kök Ücret = 40 TL'
+          },
+          {
+            title: 'Fazla Çalışma Zammı (%50)',
+            why: 'Hafta içi fazla çalışma saat ücreti %50 zamlı ödendiğinden 20 × 0,50 = 10 TL/saat zam eklenir.',
+            body: `<p><span class="formula">2 × 10 = 20 TL</span></p>`,
+            result: 'FM Zammı = 20 TL'
+          },
+          {
+            title: 'Toplam Ücret ve Sınıflandırma',
+            why: '20 TL\'lik zam özel bir müşteri siparişinden kaynaklanıyorsa dolaysız, genel kapasite açığındansa dolaylı (GİM) sayılır.',
+            body: `<p><span class="formula">160 + 40 + 20 = 220 TL</span></p>`,
+            result: 'Toplam = 220 TL'
+          }
+        ]
+      },
+
+      /* --- PDF 8: h8.pdf (2 Soru) --- */
+      {
+        id: 'h8-1',
+        pdf: 'h8.pdf',
+        type: 'Sayısal',
+        isHalseyLive: true,
+        title: 'Halsey Primli Ücret Sistemi (+ Etkileşimli Fiili Süre Kaydırıcısı)',
+        questionHTML: `<p>Standart zaman ${hlSpan(1, 'S = 10 saat')}, saat ücreti ${hlSpan(2, 'R = 400 TL/saat')}. Formül: ${hlSpan(3, 'Ü = R·T + %33,3·(S − T)·R')}.</p>`,
+        checks: [{ label: 'T=8 sa Toplam Ücret (TL)', answer: 3466.4, tol: 1 }],
+        steps: [] // Canlı kaydırıcı destekli fonksiyon üretecek
+      },
+      {
+        id: 'h8-2',
+        pdf: 'h8.pdf',
+        type: 'Kavramsal',
+        title: 'Taylor, Bedaux ve Kalite Primi Sistemleri Karşılaştırması',
+        questionHTML: `<p>${hlSpan(2, 'Taylor')} (normal 10 br/sa × 600 TL, aşan ek birim başına 80 TL — PDF metni notu), ${hlSpan(1, 'Bedaux')} (1 saat = 60B, aşan kısmın %75\'i işçiye) ve ${hlSpan(3, 'Kalite primi')} (<span class="formula">Ü = F(0,4 + V + 0,2K)</span>, V ≥ 0,6).</p>`,
+        checks: [],
+        steps: [
+          {
+            title: 'Bedaux İş Birimi Mantığı',
+            why: 'Farklı işler tek bir ortak ölçüye (1 dakikalık standart iş = 1B) çevrilerek adil prim hesabı yapılır.',
+            body: `<p>60B üzerindeki tasarrufun <strong>%75\'i işçiye</strong>, %25\'i işletmeye (gözetim/destek) ayrılır.</p>`,
+            result: 'Bedaux: %75 işçi / %25 işletme'
+          },
+          {
+            title: 'Taylor Diferansiyel Parça Ücret Yaklaşımı',
+            why: 'Standart üretimi ödüllendirmek, verimsiz üretimi caydırmak için iki farklı birim fiyat uygulanır.',
+            body: `<p>PDF metninde normal 10 br/sa × 600 TL ve aşan ek birim başına 80 TL ifadesi yer alır (görseldeki rakam kontrol edilmelidir).</p>`,
+            result: 'Yüksek verimliliği teşvik eder'
+          },
+          {
+            title: 'Kalite Primi Formülü',
+            why: 'Sadece hızın kaliteyi düşürmemesi için verimlilik (V) ve kalite (K) birlikte ödüllendirilir.',
+            body: `<p><span class="formula">Ü = F(0,4 + V + 0,2K)</span> (V=1, K=1 iken <strong>1,6F = %160</strong> garanti ücret).</p>`,
+            result: 'Miktar + Kalite dengesi'
+          }
+        ]
+      },
+
+      /* --- PDF 9: h9.pdf (2 Soru) --- */
+      {
+        id: 'h9-1',
+        pdf: 'h9.pdf',
+        type: 'Sayısal',
+        title: 'Doğru Hat (Normal Amortisman) Yöntemi',
+        questionHTML: `<p>Amortismana tabi değer ${hlSpan(2, 'D = 40.000 TL')}, faydalı ömür ${hlSpan(2, 'n = 10 yıl')} (${hlSpan(3, 'oran r = %10')}).</p>`,
+        checks: [{ label: 'Yıllık Amortisman (TL)', answer: 4000, tol: 1 }],
+        steps: [
+          {
+            title: 'Formül ve Eşit Dağıtım Gerekçesi',
+            why: 'Varlık her yıl eşit ölçüde yıprandığı varsayıldığında maliyet ömre eşit bölünür.',
+            body: `<p><span class="formula">a = D / n</span></p>`,
+            result: 'Her yıl sabit amortisman'
+          },
+          {
+            title: 'Yıllık Amortisman Payı',
+            why: '40.000 TL tutar 10 yıla bölünür.',
+            body: `<p><span class="formula">40.000 / 10 = 4.000 TL/yıl</span></p>`,
+            result: 'a = 4.000 TL/yıl'
+          },
+          {
+            title: 'Oran / Ömür İlişkisi',
+            why: 'Yıllık oran %10 verildiğinde faydalı ömür tersi alınarak doğrulanır.',
+            body: `<p><span class="formula">n = 1 / r = 1 / 0,10 = 10 yıl</span></p>`,
+            result: 'Doğrulama tamam ✓'
+          }
+        ]
+      },
+      {
+        id: 'h9-2',
+        pdf: 'h9.pdf',
+        type: 'Sayısal',
+        title: 'Azalan Bilanço Yöntemi (İlk 2 Yıl)',
+        questionHTML: `<p>İlk değer ${hlSpan(2, '40.000 TL')}, azalan bilanço oranı ${hlSpan(2, '%20')}\'dir.</p>`,
+        checks: [
+          { label: '1. Yıl Amortismanı (TL)', answer: 8000, tol: 1 },
+          { label: '2. Yıl Amortismanı (TL)', answer: 6400, tol: 1 }
+        ],
+        steps: [
+          {
+            title: 'Defter Değeri Üzerinden Hesaplama Gerekçesi',
+            why: 'Varlığın verimliliği ilk yıllarda daha yüksek olduğu için amortisman kalan net defter değerine uygulanır.',
+            body: `<p>Her yıl oran sabit (%20), matrah (defter değeri) azalandır.</p>`,
+            result: 'Hızlandırılmış amortisman mantığı'
+          },
+          {
+            title: '1. Yıl Amortismanı',
+            why: 'İlk yılda hiç birikmiş amortisman olmadığı için oran ilk değere uygulanır.',
+            body: `<p><span class="formula">40.000 × 0,20 = 8.000 TL</span><br>Kalan Defter Değeri = 40.000 − 8.000 = <strong>32.000 TL</strong></p>`,
+            result: '1. Yıl = 8.000 TL'
+          },
+          {
+            title: '2. Yıl Amortismanı',
+            why: 'İkinci yılda 1. yılın payı düşüldükten sonraki değer esas alınır.',
+            body: `<p><span class="formula">(40.000 − 8.000) × 0,20 = 32.000 × 0,20 = 6.400 TL</span></p>`,
+            result: '2. Yıl = 6.400 TL'
+          },
+          {
+            title: '2. Yıl Sonu Kalan Defter Değeri',
+            why: '3. yılın amortisman matrahı bu kalan değer olacaktır.',
+            body: `<p><span class="formula">32.000 − 6.400 = 25.600 TL</span></p>`,
+            result: 'BV2 = 25.600 TL'
+          }
+        ]
+      },
+
+      /* --- PDF 10: h10.pdf (4 Soru) --- */
+      {
+        id: 'h10-1',
+        pdf: 'h10.pdf',
+        type: 'Tablo/Matris',
+        title: 'SLM (DÇY) — 50.000 $ Varlık Tablosu',
+        questionHTML: `<p>${hlSpan(1, 'B = $50.000')}, ${hlSpan(1, 'SVN = $10.000')}, ${hlSpan(2, 'N = 5 yıl')}. SLM ile yıllık amortisman ve 0–5 yıl tablosunu oluşturunuz.</p>`,
+        checks: [{ label: 'Yıllık Amortisman ($)', answer: 8000, tol: 1 }],
+        steps: [
+          {
+            title: 'Amortismana Tabi Tutar',
+            why: 'Varlığın sonunda satılabilir hurda değeri maliyete dahil edilerek amortismana tabi tutulmaz.',
+            body: `<p><span class="formula">50.000 − 10.000 = $40.000</span></p>`,
+            result: 'Matrah = $40.000'
+          },
+          {
+            title: 'Yıllık Amortisman Payı',
+            why: 'Amortismana tabi tutar faydalı ömre eşit bölünür.',
+            body: `<p><span class="formula">40.000 / 5 = $8.000/yıl</span></p>`,
+            result: 'dk = $8.000'
+          },
+          {
+            title: 'Defter Değeri Formülü',
+            why: 'Her yıl sonu defter değeri bir önceki yıldan o yılın amortismanı düşülerek bulunur.',
+            body: `<p><span class="formula">BVk = BVk−1 − dk</span></p>`,
+            result: 'Lineer azalış'
+          },
+          {
+            title: 'Tam 0–5 Yıl Tablosu',
+            why: '5. yıl sonunda defter değeri tam olarak hurda değerine ($10.000) ulaşır.',
+            body: `<div class="table-wrap"><table><thead><tr><th>Yıl</th><th class="num">dk ($)</th><th class="num">BVk ($)</th></tr></thead><tbody><tr><td>0</td><td class="num">—</td><td class="num">50.000</td></tr><tr><td>1</td><td class="num">8.000</td><td class="num">42.000</td></tr><tr><td>2</td><td class="num">8.000</td><td class="num">34.000</td></tr><tr><td>3</td><td class="num">8.000</td><td class="num">26.000</td></tr><tr><td>4</td><td class="num">8.000</td><td class="num">18.000</td></tr><tr><td>5</td><td class="num">8.000</td><td class="num">10.000</td></tr></tbody></table></div>`,
+            result: 'BV5 = $10.000 = SVN ✓'
+          }
+        ]
+      },
+      {
+        id: 'h10-2',
+        pdf: 'h10.pdf',
+        type: 'Tablo/Matris',
+        title: 'DDBM — 80.000 $ Varlık ve Hurda Değeri (SVN) Sınırı',
+        questionHTML: `<p>${hlSpan(2, 'B = $80.000')}, ${hlSpan(3, 'SVN = $10.000')}, ${hlSpan(1, 'N = 5 yıl')} için DDBM amortisman tablosunu ve hurda değer sınırını inceleyiniz.</p>`,
+        checks: [
+          { label: 'd1 ($)', answer: 32000, tol: 1 },
+          { label: 'd2 ($)', answer: 19200, tol: 1 }
+        ],
+        steps: [
+          {
+            title: 'DDB Oranı (R)',
+            why: 'Çift azalan bakiyeler yönteminde oran normal amortisman oranının (1/N) iki katıdır.',
+            body: `<p><span class="formula">R = 2 / 5 = 0,40 (%40)</span></p>`,
+            result: 'R = 0,40'
+          },
+          {
+            title: 'Yıllık Ham DDBM Hesapları',
+            why: 'Formül gereği her yıl kalan değere %40 uygulanır.',
+            body: `<p>d1=$32.000 | d2=$19.200 | d3=$11.520 | d4=$6.912 | d5=$4.147</p>`,
+            result: 'Toplam ham = $73.779'
+          },
+          {
+            title: 'Defter Değeri (BV) Kontrolü',
+            why: 'DDBM hurda değerini formüle dahil etmediğinden sonuç SVN altına düşebilir.',
+            body: `<p><span class="formula">BV5 = 80.000 − 73.779 = $6.221 &lt; $10.000</span></p>`,
+            result: '⚠️ SVN sınırı ihlal edildi'
+          },
+          {
+            title: 'Kural: Asla SVN Altına İnilemez',
+            why: 'Muhasebede varlık tahmini hurda değerinin altında değer kaybedemez.',
+            body: `<p>Son yılda kısıt uygulanır veya <strong>SLM\'ye geçiş</strong> yapılarak BV5 = $10.000 sağlanır.</p>`,
+            result: 'DDBM → SLM geçiş kuralı'
+          }
+        ]
+      },
+      {
+        id: 'h10-3',
+        pdf: 'h10.pdf',
+        type: 'Tablo/Matris',
+        title: 'Bowling Salonu — SLM vs DDBM (10 Yıl)',
+        questionHTML: `<p>Maliyeti ${hlSpan(1, '$500.000')}, kullanım ömrü ${hlSpan(2, '10 yıl')} ve tahmini hurda değeri ${hlSpan(1, '$20.000')} olan bowling salonunun SLM ve DDBM amortismanlarını karşılaştırınız.</p>`,
+        checks: [
+          { label: 'SLM Yıllık ($)', answer: 48000, tol: 1 },
+          { label: 'DDBM d1 ($)', answer: 100000, tol: 1 }
+        ],
+        steps: [
+          {
+            title: 'SLM Yıllık Amortisman',
+            why: 'Eşit pay yöntemiyle 10 yıl boyunca aynı tutar gider yazılır.',
+            body: `<p><span class="formula">(500.000 − 20.000) / 10 = $48.000/yıl</span></p>`,
+            result: 'SLM = $48.000/yıl'
+          },
+          {
+            title: 'DDBM Oranı (R)',
+            why: '10 yıllık ömür için çift azalan oran 2/10\'dur.',
+            body: `<p><span class="formula">R = 2 / 10 = 0,20 (%20)</span></p>`,
+            result: 'R = 0,20'
+          },
+          {
+            title: '1–10 Yıl Karşılaştırmalı Tablo',
+            why: 'DDBM ilk yıllarda yüksek amortisman ayırırken son yıllarda düşer.',
+            body: `<div class="table-wrap"><table><thead><tr><th>Yıl</th><th class="num">SLM ($)</th><th class="num">DDBM ($)</th><th class="num">DDBM BV ($)</th></tr></thead><tbody><tr><td>1</td><td class="num">48.000</td><td class="num">100.000</td><td class="num">400.000</td></tr><tr><td>2</td><td class="num">48.000</td><td class="num">80.000</td><td class="num">320.000</td></tr><tr><td>3</td><td class="num">48.000</td><td class="num">64.000</td><td class="num">256.000</td></tr><tr><td>4</td><td class="num">48.000</td><td class="num">51.200</td><td class="num">204.800</td></tr><tr><td>5</td><td class="num">48.000</td><td class="num">40.960</td><td class="num">163.840</td></tr><tr><td>6</td><td class="num">48.000</td><td class="num">32.765*</td><td class="num">131.075</td></tr><tr><td>7</td><td class="num">48.000</td><td class="num">26.214</td><td class="num">104.861</td></tr><tr><td>8</td><td class="num">48.000</td><td class="num">20.972</td><td class="num">83.889</td></tr><tr><td>9</td><td class="num">48.000</td><td class="num">16.777</td><td class="num">67.112</td></tr><tr><td>10</td><td class="num">48.000</td><td class="num">13.422</td><td class="num">53.690</td></tr></tbody></table></div><p><small>*PDF değeri 32.765$; tam hesap 32.768$.</small></p>`,
+            result: 'DDBM BV10 = $53.690 &gt; $20.000'
+          },
+          {
+            title: 'Vergi Erteleme Yorumu',
+            why: 'Hızlandırılmış amortisman ilk yıllarda daha fazla gider yazarak nakit akışını öne çeker.',
+            body: `<p>Toplam vergi tutarı aynı kalsa da DDBM ile <strong>vergi ödemesi ertelenir</strong> ve paranın zaman değeri avantajı sağlanır.</p>`,
+            result: 'İlk yıllarda nakit avantajı'
+          }
+        ]
+      },
+      {
+        id: 'h10-4',
+        pdf: 'h10.pdf',
+        type: 'Sayısal',
+        title: 'Bilgisayar Sistemi — Kurulum Dahil Maliyet (SLM & DDBM)',
+        questionHTML: `<p>Satın alma ${hlSpan(1, '$20.000')} + kurulum ${hlSpan(1, '$2.000')}, ${hlSpan(2, 'SVN = $4.000')}, ${hlSpan(3, 'N = 6 yıl')}. 3. yıl amortismanını ve 6. yıl sonu defter değerini bulunuz.</p>`,
+        checks: [
+          { label: 'SLM d3 ($)', answer: 3000, tol: 1 },
+          { label: 'DDBM d3 ($)', answer: 3259.26, tol: 1 }
+        ],
+        steps: [
+          {
+            title: 'İlk Maliyetin (B) Belirlenmesi',
+            why: 'Varlığı kullanıma hazır hale getirmek için yapılan kurulum, nakliye ve montaj giderleri maliyete eklenir.',
+            body: `<p><span class="formula">B = 20.000 + 2.000 = $22.000</span></p>`,
+            result: 'B = $22.000'
+          },
+          {
+            title: 'SLM Çözümü',
+            why: 'Doğrusal yöntemde tüm yılların amortismanı aynıdır.',
+            body: `<p><span class="formula">d3 = (22.000 − 4.000) / 6 = $3.000</span> | <span class="formula">BV6 = $4.000</span></p>`,
+            result: 'SLM: d3 = $3.000 | BV6 = $4.000'
+          },
+          {
+            title: 'DDBM Oranı',
+            why: '6 yıllık faydalı ömür için çift azalan oran 2/6\'dır.',
+            body: `<p><span class="formula">R = 2 / 6 = 1/3 ≈ %33,33</span></p>`,
+            result: 'R = 1/3'
+          },
+          {
+            title: 'DDBM İlk 3 Yıl',
+            why: 'Her yıl kalan defter değerinin 1/3\'ü ayrılır.',
+            body: `<p>d1 = $7.333,33 | d2 = $4.888,89 | <strong>d3 = $3.259,26</strong> | BV3 = $6.518,52</p>`,
+            result: 'DDBM d3 = $3.259,26'
+          },
+          {
+            title: 'Yıl 4–6 SVN Sınırı Kontrolü',
+            why: 'Varlığın defter değeri tahmini hurda değerinin ($4.000) altına düşürülemez.',
+            body: `<p>d4 = $2.172,84 → BV4 = $4.345,68. SVN sınırı nedeniyle <strong>d5 = $345,68</strong>, <strong>d6 = 0</strong>, <strong>BV6 = $4.000</strong>. (Kısıtsız teorik BV6 ≈ $1.931,41).</p>`,
+            result: 'Kısıtlı BV6 = $4.000 ✓'
+          }
+        ]
+      },
+
+      /* --- PDF 11: h11.pdf (3 Soru — CANLI 5x5 GAUSS) --- */
+      {
+        id: 'h11-1',
+        pdf: 'h11.pdf',
+        type: 'Sayısal',
+        title: 'Kademeli Dağıtım Faktörleri — Su, Elektrik & Tamir-Bakım',
+        questionHTML: `<p>Su: ${hlSpan(2, '1.790 TL / 2.386 m³')}; Elektrik: ${hlSpan(3, '(178.121 + 255 + 18.500 TL) / 984.380 kW-sa')}; Tamir-Bakım: ${hlSpan(4, '600.000 TL / (240 + 160 saat)')}.</p>`,
+        checks: [
+          { label: 'Su Faktörü (TL/m³)', answer: 0.75, tol: 0.01 },
+          { label: 'Elektrik (TL/kW-sa)', answer: 0.20, tol: 0.01 },
+          { label: 'Tamir-Bakım (TL/sa)', answer: 1500, tol: 1 }
+        ],
+        steps: [
+          {
+            title: 'Kademeli Tek Yönlü Dağıtım Gerekçesi',
+            why: 'Kademeli dağıtımda en çok hizmet veren yardımcı daire önce dağıtılır; kapatılan daireye geri pay verilmez.',
+            body: `<p>Her dağıtım adımı, biriken toplam maliyetin kalan tüketim miktarına bölünmesiyle bulunur.</p>`,
+            result: 'Tek yönlü şelale mantığı'
+          },
+          {
+            title: 'Su Dağıtım Faktörü',
+            why: 'İlk dağıtım sırasındaki su maliyeti toplam metreküp tüketimine bölünür.',
+            body: `<p><span class="formula">1.790 / 2.386 ≈ 0,75 TL/m³</span></p>`,
+            result: 'Su = 0,75 TL/m³'
+          },
+          {
+            title: 'Elektrik Dağıtım Faktörü',
+            why: 'Su ve buhar dairelerinden gelen paylar eklendikten sonraki toplam elektrik maliyeti esas alınır.',
+            body: `<p><span class="formula">196.876 / 984.380 = 0,20 TL/kW-sa</span></p>`,
+            result: 'Elektrik = 0,20 TL/kW-sa'
+          },
+          {
+            title: 'Tamir-Bakım Dağıtım Haddi',
+            why: 'Kalan üretim dairelerinin toplam tamir saatlerine bölünerek yükleme haddi bulunur.',
+            body: `<p><span class="formula">600.000 / 400 = 1.500 TL/saat</span></p>`,
+            result: 'Tamir-Bakım = 1.500 TL/saat'
+          }
+        ]
+      },
+      {
+        id: 'h11-2',
+        pdf: 'h11.pdf',
+        type: 'Sayısal',
+        title: 'Planlı Dağıtım — Götürü ve Fiili Dağıtım Farkları',
+        questionHTML: `<p>Tamirhane götürü yükleme = ${hlSpan(2, '50.000 TL (5 TL/sa)')}, fiili maliyet = ${hlSpan(2, '52.000 TL')}. Tüm yardımcı dairelerde toplam ${hlSpan(3, '7.000 TL fazla')}, ${hlSpan(3, '5.000 TL eksik')} yükleme oluşmuştur.</p>`,
+        checks: [],
+        steps: [
+          {
+            title: 'Eksik / Fazla Yükleme Gerekçesi',
+            why: 'Planlı (götürü) dağıtımda bütçelenen oranlar ile fiili gerçekleşme arasında sapma doğması doğaldır.',
+            body: `<p>Dönem sonunda bu farklar analiz edilip esas üretim merkezlerine kapatılır.</p>`,
+            result: 'Sapma = Fiili − Yüklenen'
+          },
+          {
+            title: 'Tamirhane Farkı',
+            why: 'Fiili maliyet götürü yüklemeden yüksek olduğundan eksik yükleme oluşmuştur.',
+            body: `<p><span class="formula">52.000 − 50.000 = 2.000 TL eksik yükleme</span></p>`,
+            result: 'Tamirhane: −2.000 TL sapma'
+          },
+          {
+            title: 'Net Farkın Dağıtılması',
+            why: 'Fazla ve eksik yüklemeler mahsup edilir.',
+            body: `<p><span class="formula">7.000 − 5.000 = 2.000 TL net fark</span> (A ve B imalat işletmelerine eşit = 1.000\'er TL dağıtılır).</p>`,
+            result: 'A: 1.000 TL | B: 1.000 TL'
+          }
+        ]
+      },
+      {
+        id: 'h11-3',
+        pdf: 'h11.pdf',
+        type: 'Tablo/Matris',
+        starred: true,
+        isGaussLive: true,
+        title: '⭐ ABC Ortaklığı — 5×5 Matematiksel Dağıtım (Canlı Gauss Çözücüsü)',
+        questionHTML: '', // Dinamik Gauss fonksiyonu üretecek
+        checks: [],
+        steps: [] // Dinamik Gauss fonksiyonu üretecek
+      },
+
+      /* --- PDF 12: h12.pdf (4 Soru) --- */
+      {
+        id: 'h12-1',
+        pdf: 'h12.pdf',
+        type: 'Sayısal',
+        isCostFnLive: true,
+        title: 'En Yüksek ve En Düşük Noktalar Yöntemi (Endirek İşçilik Fonksiyonu)',
+        questionHTML: `<p>En yüksek hacim ${hlSpan(2, '9.000 DİS (8.400 YTL)')}, en düşük hacim ${hlSpan(2, '4.000 DİS (5.600 YTL)')} olarak verilmiştir.</p>`,
+        checks: [
+          { label: 'Birim Değişken b (YTL/DİS)', answer: 0.56, tol: 0.01 },
+          { label: 'Sabit Maliyet a (YTL)', answer: 3360, tol: 1 }
+        ],
+        steps: [] // Dinamik tahmin kutulu fonksiyon üretecek
+      },
+      {
+        id: 'h12-2',
+        pdf: 'h12.pdf',
+        type: 'Sayısal',
+        title: 'Farklı Kapasitelere Göre Sabit MYH Hesaplama',
+        questionHTML: `<p>Yıllık bütçelenmiş sabit GİM = ${hlSpan(2, '45.000 YTL')}, pratik kapasite = ${hlSpan(2, '15.000 DİS')}, ortalama (normal) kapasite = ${hlSpan(3, '10.000 DİS')}.</p>`,
+        checks: [
+          { label: 'Pratik MYH (YTL/sa)', answer: 3, tol: 0.05 },
+          { label: 'Normal MYH (YTL/sa)', answer: 4.5, tol: 0.05 }
+        ],
+        steps: [
+          {
+            title: 'Kapasite Türlerinin Rolü',
+            why: 'Sabit maliyetlerin birim ürüne yüklenmesi seçilen kapasite tabanına göre farklılık gösterir.',
+            body: `<p><span class="formula">MYH = Sabit Bütçe / İlgili Kapasite (DİS)</span></p>`,
+            result: 'Kapasite arttıkça birim sabit pay düşer'
+          },
+          {
+            title: 'Pratik Kapasiteye Göre MYH',
+            why: 'Olağan bakım ve duruşlar düşüldükten sonraki ulaşılabilir üst sınırdır.',
+            body: `<p><span class="formula">45.000 / 15.000 = 3,00 YTL/saat</span></p>`,
+            result: 'Pratik MYH = 3,00 YTL/saat'
+          },
+          {
+            title: 'Normal (Ortalama) Kapasiteye Göre MYH',
+            why: 'Uzun dönemli ortalama talebi temsil eder.',
+            body: `<p><span class="formula">45.000 / 10.000 = 4,50 YTL/saat</span></p>`,
+            result: 'Normal MYH = 4,50 YTL/saat'
+          },
+          {
+            title: 'Neden Normal Kapasite En Tutarlıdır?',
+            why: 'Kısa vadeli talep dalgalanmalarını birim maliyetlere yansıtmaz ve yıllar arası fiyatlama istikrarı sağlar.',
+            body: `<p>Maliyet dalgalanmalarını yumuşatır; boş kapasite maliyetini ayrı gösterir.</p>`,
+            result: 'En istikrarlı yükleme ölçütü'
+          }
+        ]
+      },
+      {
+        id: 'h12-3',
+        pdf: 'h12.pdf',
+        type: 'Kavramsal',
+        title: 'Kullanılmayan, Eksik ve Atıl Kapasite Ayrımı',
+        questionHTML: `<p>Bir üretim kısmında ${hlSpan(1, 'kullanılmayan kapasite = 60.000 birim')}, ${hlSpan(2, 'eksik kapasite = 30.000 birim')} ve ${hlSpan(3, 'atıl kapasite = 30.000 birim')} hesaplanmıştır.</p>`,
+        checks: [],
+        steps: [
+          {
+            title: 'Formül Ağacı',
+            why: 'Kullanılmayan toplam kapasite iki farklı nedene (talep dalgalanması vs yapısal fazlalık) ayrılır.',
+            body: `<p><span class="formula">Kullanılmayan = Pratik − Çalışma = Eksik + Atıl = 30.000 + 30.000 = 60.000 br</span></p>`,
+            result: 'Toplam boş kapasite = 60.000 br'
+          },
+          {
+            title: 'Eksik Kapasite Gerekçesi',
+            why: 'Normal kapasite ile fiili çalışma arasındaki farktır.',
+            body: `<p><strong>30.000 birim</strong> geçici talep azalması veya sipariş düşüklüğünden kaynaklanır.</p>`,
+            result: 'Eksik = Geçici talep düşüşü'
+          },
+          {
+            title: 'Atıl Kapasite Gerekçesi',
+            why: 'Pratik kapasite ile normal kapasite arasındaki yapısal fazlalıktır.',
+            body: `<p><strong>30.000 birim</strong> gereğinden büyük tesis kurulumunu gösterir ve dönem gideri niteliğindedir.</p>`,
+            result: 'Atıl = Yapısal fazla tesis (dönem gideri)'
+          }
+        ]
+      },
+      {
+        id: 'h12-4',
+        pdf: 'h12.pdf',
+        type: 'Sayısal',
+        title: 'Üretim Birimleri Esasına Göre MYH',
+        questionHTML: `<p>Yıllık bütçelenmiş GİM = ${hlSpan(2, '300.000 TL')}, yıllık üretim miktarı = ${hlSpan(2, '200.000 birim')} A mamulüdür.</p>`,
+        checks: [{ label: 'MYH (TL/birim)', answer: 1.5, tol: 0.01 }],
+        steps: [
+          {
+            title: 'Tek / Benzer Mamul Koşulu',
+            why: 'Üretim birimi anahtarı sadece işletmede tek tip veya benzer kaynak tüketen ürünler varsa sağlıklıdır.',
+            body: `<p><span class="formula">MYH = Bütçelenmiş GİM / Üretim Miktarı</span></p>`,
+            result: 'En basit dağıtım anahtarı'
+          },
+          {
+            title: 'Hesaplama',
+            why: 'Toplam genel imalat maliyeti üretilen adet sayısına bölünür.',
+            body: `<p><span class="formula">300.000 / 200.000 = 1,50 TL/birim</span></p>`,
+            result: 'MYH = 1,50 TL/birim'
+          },
+          {
+            title: 'Çoklu Mamulde Ağırlık Katsayısı Notu',
+            why: 'Farklı mamuller üretildiğinde doğrudan toplama yapılamaz.',
+            body: `<p>Her mamulün kaynak tüketimine göre ağırlık katsayısı (eşdeğer birim) belirlenmelidir.</p>`,
+            result: 'Çoklu üründe eşdeğer birim şart'
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       4. Durum ve localStorage Yönetimi
+       ========================================================================= */
+    (()=>{
+const meta=(name,title,desc)=>PDF_META.push({name,title,desc,bg:'#FFE4E6',color:'#9F1239'});
+meta('Tahta: Başabaş','Başabaş noktası','Hocanın tahtada çözdüğü BBN soruları');
+meta('Tahta: Stok','Ekonomik sipariş miktarı','Ampul, benzin ve yeniden sipariş noktası');
+meta('Tahta: Dağıtım','Sipariş maliyeti ve gider dağıtımı','Tekstil ve sipariş örnekleri');
+meta('Tahta: Oranlar','Likidite oranları','X Bankası bilançosu');
+const f=t=>`<p><span class="formula">${t}</span></p>`;
+// adım: [başlık, neden, işlem, sonuç]; kontrol: [etiket, cevap]
+const add=(id,pdf,title,soru,checks,steps)=>QUESTIONS.push({id,pdf,type:'Sayısal',title,questionHTML:`<p>${soru}</p>`,
+checks:checks.map(([label,answer])=>({label,answer,tol:Math.abs(answer)<10?0.01:1})),
+steps:steps.map(([t,why,b,result])=>({title:t,why,body:f(b),result}))});
+add('t-bbn1','Tahta: Başabaş','Katkı oranı ile BBN satış tutarı','Toplam sabit gider 80.000 TL, toplam değişken gider 100.000 TL, piyasaya göre 200.000 TL satış yapılabiliyor. BBN satış tutarı nedir?',
+[['Katkı oranı (ondalık, virgülle)',0.5],['BBN tutarı (TL)',160000]],
+[['Katkı oranı','Her 1 TL satıştan sabit gidere kalan pay.','(200.000 − 100.000) / 200.000 = 0,5','0,5'],['BBN tutarı','Sabit giderler katkı oranına bölünür.','80.000 / 0,5','160.000 TL']]);
+add('t-bbn2','Tahta: Başabaş','X A.Ş.: BBN miktarı ve değişken maliyet','Sabit maliyet 54.000 TL, birim değişken 25 TL, birim fiyat 35 TL, net satış 105.000 TL. BBN miktarı ve mevcut toplam değişken maliyet nedir?',
+[['BBN (adet)',5400],['Toplam değişken maliyet (TL)',75000]],
+[['BBN miktarı','Birim katkı payı 35 − 25 = 10 TL.','54.000 / 10 = 5.400 adet (tutarı 189.000 TL)','5.400 adet'],['Mevcut durum','Önce satılan adet bulunur.','105.000 / 35 = 3.000 adet; 3.000 × 25 = 75.000','75.000 TL; 24.000 TL zarar']]);
+add('t-bbn3','Tahta: Başabaş','BBN miktarında fiyat %20 artarsa','BBN 27.500 adet, BBN satış tutarı 660.000 TL, sabit maliyet 220.000 TL, birim değişken 16 TL. Aynı miktarda fiyat %20 artarsa kâr kaç TL olur?',
+[['Yeni fiyat (TL)',28.8],['Kâr (TL)',132000]],
+[['Eski fiyat','Tutar miktara bölünür.','660.000 / 27.500 = 24','24 TL'],['Yeni fiyat','%20 artış uygulanır.','24 × 1,20 = 28,80','28,80 TL'],['Kâr','Maliyet değişmez: 220.000 + 16 × 27.500 = 660.000.','28,80 × 27.500 − 660.000','132.000 TL kâr']]);
+add('t-eoq1','Tahta: Stok','Havayolu ampulleri: EOQ ve toplam maliyet','Yıllık 500 ampul, sipariş maliyeti 5 $, ampul fiyatı 0,40 $, yıllık taşıma maliyeti 0,08 $. EOQ, yıllık sipariş sayısı ve toplam maliyet?',
+[['EOQ (adet)',250],['Sipariş sayısı',2],['Toplam maliyet ($)',220]],
+[['EOQ','Sentler dolara çevrilir.','√(2 × 500 × 5 / 0,08) = 250','250 adet'],['Sıklık','Talep sipariş miktarına bölünür.','500 / 250 = 2; 12 / 2 = 6 ay','2 sipariş, 6 ayda bir'],['Toplam maliyet','Alım + sipariş + taşıma.','500×0,40 + 5×500/250 + 0,08×250/2 = 200 + 10 + 10','220 $']]);
+add('t-eoq2','Tahta: Stok','Benzin istasyonu','Ayda 4.000 galon satılıyor. Her dolum 50 $, galon başına yıllık taşıma 0,30 $ (varsayım: tahtadaki ifade böyle yorumlandı). Teslim süresi 2 hafta, yıl 52 hafta.',
+[['EOQ (galon)',4000],['Yıllık sipariş',12],['Yeniden sipariş noktası',1846]],
+[['Yıllık talep','Birimler yıla çevrilir.','4.000 × 12 = 48.000','48.000 galon'],['EOQ','Formül uygulanır.','√(2 × 48.000 × 50 / 0,30) = 4.000','4.000 galon, yılda 12 kez, ayda bir'],['Yeniden sipariş','Teslim süresindeki talep.','48.000 / 52 × 2 ≈ 1.846','1.846 galon']]);
+add('t-rop','Tahta: Stok','Emniyet stoku ve yeniden sipariş noktası (H5)','En yüksek günlük kullanım 400, ortalama 300 birim, bekleme süresi 18 gün.',
+[['Emniyet stoku',1800],['Yeniden sipariş noktası',7200]],
+[['Emniyet stoku','Talep dalgalanmasını karşılar.','(400 − 300) × 18','1.800'],['Sipariş noktası','Bekleme talebi eklenir.','1.800 + 300 × 18','7.200']]);
+add('t-dag1','Tahta: Dağıtım','Tekstil: 1. ve 2. dağıtım','Direkt giderler: Örgü 3.500, Boya 2.200, Dikiş 800, Ütü 400, Paketleme 100. Elektrik 5.000 alana (400, 300, 150, 100, 50), bakım 4.000 makine sayısına (20, 12, 8, 6, 4) göre. Yardımcı yerler Örgüye 25, Boyaya 15 personel payıyla dağıtılır.',
+[['Örgü genel toplam (TL)',9750],['Boya genel toplam (TL)',6250]],
+[['1. dağıtım','Elektrik m² başına 5, bakım makine başına 80 TL.','Örgü 7.100 · Boya 4.660 · Dikiş 2.190 · Ütü 1.380 · Paket 670','Toplam 16.000'],['2. dağıtım','Yardımcı toplam 4.240; 25/40 ve 15/40.','Örgü payı 2.650; Boya payı 1.590','Örgü 9.750, Boya 6.250']]);
+add('t-dag2','Tahta: Dağıtım','Kazak ve gömlek birim maliyeti (hocanın yöntemi)','Direkt işçilik: kazak 1.500, gömlek 1.000. Direkt malzeme: 2.000 ve 1.200. Tahtada GÜG 16.000 TL alınmış. 2.000 kazak, 1.500 gömlek üretiliyor.',
+[['Kazak birim (TL)',6.55],['Gömlek birim (TL)',5.73]],
+[['Yükleme oranı','Direkt işçiliğe göre.','16.000 / 2.500 = 6,4','9.600 ve 6.400'],['Birim maliyet','Direkt + pay, adede bölünür.','13.100 / 2.000; 8.600 / 1.500','6,55 ve 5,73 TL'],['Dikkat','16.000 TL, örgü ve boyanın 5.700 TL direkt giderini zaten içeriyor. Tekrar sayılmazsa GÜG 10.300 olur.','10.300 / 2.500 = 4,12 → kazak 4,84; gömlek 4,21','Sınavdan önce hocanın yöntemini teyit et']]);
+add('t-sip','Tahta: Dağıtım','Sipariş maliyeti: 118, 119, 122','GİM yükleme oranı 15 TL. 118: devir 51.000, işçilik 8.400, ölçü 550, 100 adet. 119: devir 23.200, malzeme 4.000, işçilik 6.300, ölçü 400, 75 adet. 122: malzeme 18.500, işçilik 19.500, ölçü 1.200, 80 adet.',
+[['Tamamlananların toplamı (TL)',163150],['122 birim maliyeti (TL)',700]],
+[['Sipariş 118','Devir + direkt + GİM.','51.000 + 8.400 + 550×15 = 67.650','Birim 676,50'],['Sipariş 119','Aynı yapı.','23.200 + 4.000 + 6.300 + 400×15 = 39.500','Birim 526,67'],['Sipariş 122','Devir yok.','18.500 + 19.500 + 18.000 = 56.000; /80','Birim 700'],['Toplam','Üçü toplanır.','67.650 + 39.500 + 56.000','163.150 TL']]);
+add('t-oran','Tahta: Oranlar','Nakit, asit-test ve stok bağımlılık','Hazır değerler 36.000, menkul kıymet 10.000, ticari alacak 24.000, diğer alacak 8.000, stok 100.000. KVYK: 65.000 + 25.000 + 10.000.',
+[['Nakit oranı',0.46],['Asit-test',0.78],['Stok bağımlılık',0.54]],
+[['Nakit','Yalnız hazır değer ve menkul kıymet.','46.000 / 100.000','0,46'],['Asit-test','Stok hariç dönen varlık.','78.000 / 100.000','0,78'],['Stok bağımlılık','Nakitle kapanmayan borç / stok.','(100.000 − 46.000) / 100.000','0,54']]);
+})();
+
+const LS_KEY = 'end307_step_portal_v2';
+    let appState = {
+      solved: {},
+      fav: {},
+      theme: 'light',
+      preferredMode: 'step' // 'step' | 'full' | 'self'
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+      if (saved) appState = { ...appState, ...saved };
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem(LS_KEY, JSON.stringify(appState)); } catch (e) {}
+    }
+
+    let currentView = 'bank';
+    let currentPdfFilter = 'all';
+    let activeQuestionId = null;
+    let currentStep = 1; // 1-indexed
+    let activeMode = appState.preferredMode || 'step';
+    let autoTimer = null;
+    let autoSpeed = 2800;
+    let ex2JournalChoice = 1; // 1: 1. Şık, 2: 2. Şık
+
+    // Örnek 2 (Pratik Modu) Canlı Parametreler
+    const EX2_DEFAULT = { prod: 8, help: 2, wage: 4, workDays: 22, holDays: 9, otHours: 10, sgkEmp: 10, sgkEr: 12, gv: 20 };
+    let ex2Params = { ...EX2_DEFAULT };
+
+    // Halsey Canlı Süre
+    let halseyT = 8;
+
+    // Gauss Canlı Direkt Maliyetler
+    const GAUSS_DEFAULT_B = [120000, 118000, 165000, 28000, 19000];
+    let gaussB = [...GAUSS_DEFAULT_B];
+
+    /* =========================================================================
+       5. Dinamik Soru Üreticileri (Örnek 2, Halsey, Gauss, Maliyet Fonk.)
+       ========================================================================= */
+    function buildEx2Content() {
+      const p = ex2Params;
+      const totalWorkers = p.prod + p.help;
+      const normHrs = p.workDays * 8;
+      const actualHrs = normHrs + p.otHours;
+      const holHrs = p.holDays * 8;
+
+      const prodNorm = normHrs * p.wage;
+      const prodOtBase = p.otHours * p.wage;
+      const prodPerWorker = prodNorm + prodOtBase;
+      const digRaw = prodPerWorker * p.prod;
+
+      const otPremPerHr = p.wage * 0.5;
+      const prodOtPrem = p.prod * p.otHours * otPremPerHr;
+      const helpBase = p.help * actualHrs * p.wage;
+      const helpOtPrem = p.help * p.otHours * otPremPerHr;
+      const holPay = totalWorkers * holHrs * p.wage;
+      const gugRaw = prodOtPrem + helpBase + helpOtPrem + holPay;
+
+      const grossTotal = digRaw + gugRaw;
+      const sgkEmp = grossTotal * (p.sgkEmp / 100);
+      const sgkErTotal = grossTotal * (p.sgkEr / 100);
+      const sgkErProd = digRaw * (p.sgkEr / 100);
+      const sgkErInd = gugRaw * (p.sgkEr / 100);
+      const totalCost = grossTotal + sgkErTotal;
+
+      const opt1Dig = digRaw + sgkErProd;
+      const opt1Gug = gugRaw + sgkErInd;
+      const opt2Dig = digRaw;
+      const opt2Gug = gugRaw + sgkErTotal;
+
+      const gvBase = grossTotal - sgkEmp;
+      const gvTax = gvBase * (p.gv / 100);
+      const netWage = gvBase - gvTax;
+
+      const pct1Dig = totalCost ? (opt1Dig / totalCost * 100) : 0;
+      const pct1Gug = 100 - pct1Dig;
+      const pct2Dig = totalCost ? (opt2Dig / totalCost * 100) : 0;
+      const pct2Gug = 100 - pct2Dig;
+
+      const qHTML = `
+        <p>XYZ işletmesinde toplam ${hlSpan(3, `${totalWorkers} işçi`)} çalışmaktadır; saat ücreti herkes için ${hlSpan(2, `${fmt(p.wage, 0)} TL`)}\'dir. ${hlSpan(2, `${p.prod} işçi üretimde`)}, ${hlSpan(3, `${p.help} işçi yardımcı işlerde`)} çalışmaktadır.</p>
+        <p>Günlük normal çalışma ${hlSpan(1, '8 saat')}tir. Ocak ayında ${hlSpan(1, `${p.workDays} iş günü`)} ve ${hlSpan(1, `${p.holDays} tatil günü`)} (5 Pazar + 4 Cumartesi) vardır. Her işçi ${hlSpan(1, `${p.otHours} saat fazla çalışma`)} (genel işler) yapmıştır.</p>
+        <p>Fazla çalışma primi ve boş zaman işçiliği GİM kabul edilmektedir. ${hlSpan(4, `SGK işçi %${p.sgkEmp}`)}, ${hlSpan(5, `SGK işveren %${p.sgkEr}`)} (ücret+prim üzerinden); ${hlSpan(6, `GV stopajı %${p.gv}`)} (Brüt − SGK işçi).</p>
+        <div style="margin-top:12px;">
+          <button type="button" class="btn btn-sm btn-primary" onclick="togglePracticeDrawer()">⚙️ Sayıları Değiştir (Pratik Modu)</button>
+        </div>
+        <div class="practice-drawer" id="ex2Drawer">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>Canlı Parametreler</strong>
+            <button type="button" class="btn btn-sm" onclick="resetEx2Params()">Orijinal Sayılara Dön</button>
+          </div>
+          <div class="practice-grid">
+            <div class="practice-field"><label>Üretim İşçisi</label><input type="number" min="1" value="${p.prod}" onchange="updateEx2Param('prod', this.value)" /></div>
+            <div class="practice-field"><label>Yardımcı İşçi</label><input type="number" min="0" value="${p.help}" onchange="updateEx2Param('help', this.value)" /></div>
+            <div class="practice-field"><label>Saat Ücreti (TL)</label><input type="number" min="1" step="0.5" value="${p.wage}" onchange="updateEx2Param('wage', this.value)" /></div>
+            <div class="practice-field"><label>İş Günü</label><input type="number" min="1" value="${p.workDays}" onchange="updateEx2Param('workDays', this.value)" /></div>
+            <div class="practice-field"><label>Tatil Günü</label><input type="number" min="0" value="${p.holDays}" onchange="updateEx2Param('holDays', this.value)" /></div>
+            <div class="practice-field"><label>FM Saati/kişi</label><input type="number" min="0" value="${p.otHours}" onchange="updateEx2Param('otHours', this.value)" /></div>
+            <div class="practice-field"><label>SGK İşçi (%)</label><input type="number" min="0" max="50" value="${p.sgkEmp}" onchange="updateEx2Param('sgkEmp', this.value)" /></div>
+            <div class="practice-field"><label>SGK İşveren (%)</label><input type="number" min="0" max="50" value="${p.sgkEr}" onchange="updateEx2Param('sgkEr', this.value)" /></div>
+            <div class="practice-field"><label>GV Stopaj (%)</label><input type="number" min="0" max="50" value="${p.gv}" onchange="updateEx2Param('gv', this.value)" /></div>
+          </div>
+        </div>
+      `;
+
+      const yDig = ex2JournalChoice === 1 ? opt1Dig : opt2Dig;
+      const yGug = ex2JournalChoice === 1 ? opt1Gug : opt2Gug;
+
+      const steps = [
+        {
+          title: 'Çalışma Saatlerinin Ayrıştırılması',
+          why: 'Ücret türlerinin doğrudan/dolaylı ayrımı önce saatlerin (normal, fazla mesai, hafta tatili) doğru ayrılmasına dayanır.',
+          body: `<ul>
+            <li>Normal mesai/kişi: <span class="formula">${p.workDays} × 8 = ${normHrs} saat</span></li>
+            <li>Fazla mesai/kişi: <span class="formula">${p.otHours} saat</span> (Fiili toplam: <strong>${actualHrs} saat/kişi</strong>)</li>
+            <li>Hafta tatili/kişi: <span class="formula">${p.holDays} × 8 = ${holHrs} saat</span></li>
+          </ul>`,
+          result: `Fiili = ${actualHrs} sa/kişi | Tatil = ${holHrs} sa/kişi`
+        },
+        {
+          title: 'Dolaysız (Doğrudan) İşçilik (SGK Hariç)',
+          why: 'Fazla mesai <strong>kök ücreti</strong> özel bir siparişe ait olmasa bile her koşulda direkt işçilik (720) sayılır.',
+          body: `<ul>
+            <li>Normal ücret/kişi: <span class="formula">${normHrs} × ${p.wage} = ${fmt(prodNorm)} TL</span></li>
+            <li>Fazla mesai kök ücreti/kişi: <span class="formula">${p.otHours} × ${p.wage} = ${fmt(prodOtBase)} TL</span></li>
+            <li>Kişi başı toplam: <span class="formula">${fmt(prodPerWorker)} TL</span> × ${p.prod} üretim işçisi</li>
+          </ul>`,
+          result: `Dolaysız Brüt = ${fmt(digRaw)} TL`
+        },
+        {
+          title: 'Dolaylı İşçilik (SGK Hariç)',
+          why: 'Genel amaçlı fazla mesai zammı (%50), yardımcı işçiler ve boş zaman/tatil ücretleri mamulle doğrudan ilişkilendirilemediği için GİM (730)\'dir.',
+          body: `<ul>
+            <li>Üretim işçisi FM zammı (%50 = ${fmt(otPremPerHr)} TL): <span class="formula">${p.prod} × ${p.otHours} × ${fmt(otPremPerHr)} = ${fmt(prodOtPrem)} TL</span></li>
+            <li>Yardımcı işçi (normal + FM kök): <span class="formula">${p.help} × ${actualHrs} × ${p.wage} = ${fmt(helpBase)} TL</span></li>
+            <li>Yardımcı işçi FM zammı: <span class="formula">${p.help} × ${p.otHours} × ${fmt(otPremPerHr)} = ${fmt(helpOtPrem)} TL</span></li>
+            <li>Hafta tatili (${totalWorkers} işçi): <span class="formula">${totalWorkers} × ${p.holDays} × 8 × ${p.wage} = ${fmt(holPay)} TL</span></li>
+          </ul>`,
+          result: `Dolaylı Brüt (GİM) = ${fmt(gugRaw)} TL`
+        },
+        {
+          title: 'SGK Matrahı ve Payları',
+          why: 'Hem işçi hem işveren SGK payları brüt ücret + fazla çalışma primi toplamı üzerinden hesaplanır.',
+          body: `<ul>
+            <li>Brüt Toplam: <span class="formula">${fmt(digRaw)} + ${fmt(gugRaw)} = ${fmt(grossTotal)} TL</span></li>
+            <li>SGK İşçi Payı (%${p.sgkEmp}): <span class="formula">${fmt(grossTotal)} × ${(p.sgkEmp/100).toFixed(2)} = ${fmt(sgkEmp)} TL</span></li>
+            <li>SGK İşveren Payı (%${p.sgkEr}): <span class="formula">${fmt(grossTotal)} × ${(p.sgkEr/100).toFixed(2)} = ${fmt(sgkErTotal)} TL</span> (Üretim: <strong>${fmt(sgkErProd)} TL</strong> | Dolaylı: <strong>${fmt(sgkErInd)} TL</strong>)</li>
+          </ul>`,
+          result: `SGK İşçi = ${fmt(sgkEmp)} | İşveren = ${fmt(sgkErTotal)} TL`
+        },
+        {
+          title: '1. Şık vs 2. Şık Karşılaştırması (SGK İşveren Payı Tercihi)',
+          why: 'Toplam maliyet her iki şıkta aynıdır. Uygulamada ayrım güç olduğu için tüm işveren payını GİM yazma eğilimi vardır.',
+          body: `
+            <div class="bar-chart">
+              <div>
+                <div class="bar-row-label"><span>1. Şık (Üretim SGK → Dolaysız)</span><span>Toplam: ${fmt(totalCost)} TL</span></div>
+                <div class="bar-track">
+                  <div class="bar-dig" style="width:${pct1Dig.toFixed(1)}%">720: ${fmt(opt1Dig)}</div>
+                  <div class="bar-gug" style="width:${pct1Gug.toFixed(1)}%">730: ${fmt(opt1Gug)}</div>
+                </div>
+              </div>
+              <div>
+                <div class="bar-row-label"><span>2. Şık (Tüm SGK → Dolaylı)</span><span>Toplam: ${fmt(totalCost)} TL</span></div>
+                <div class="bar-track">
+                  <div class="bar-dig" style="width:${pct2Dig.toFixed(1)}%">720: ${fmt(opt2Dig)}</div>
+                  <div class="bar-gug" style="width:${pct2Gug.toFixed(1)}%">730: ${fmt(opt2Gug)}</div>
+                </div>
+              </div>
+            </div>
+          `,
+          result: `1. Şık: 720=${fmt(opt1Dig)} | 730=${fmt(opt1Gug)} TL`
+        },
+        {
+          title: 'Bordro (GV & Net Ücret) ve Yevmiye Kayıtları',
+          why: 'Gelir vergisi matrahından SGK işçi payı düşülür; net ücret personele borç olarak kaydedilip ödeme kaydıyla kapatılır.',
+          body: `
+            <p>GV Matrahı: <span class="formula">${fmt(grossTotal)} − ${fmt(sgkEmp)} = ${fmt(gvBase)} TL</span> | GV Stopajı (%${p.gv}): <strong>${fmt(gvTax)} TL</strong> | <strong>Net Ücret: ${fmt(netWage)} TL</strong></p>
+            <div style="margin:8px 0; display:flex; gap:6px;">
+              <button type="button" class="btn btn-sm ${ex2JournalChoice===1?'btn-primary':''}" onclick="setEx2Journal(1)">1. Şık Yevmiyesi</button>
+              <button type="button" class="btn btn-sm ${ex2JournalChoice===2?'btn-primary':''}" onclick="setEx2Journal(2)">2. Şık Yevmiyesi</button>
+            </div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Hesap Kodu / Adı</th><th class="num">Borç (TL)</th><th class="num">Alacak (TL)</th></tr></thead>
+              <tbody>
+                <tr class="sub-row"><td colspan="3">Tahakkuk Kaydı (${ex2JournalChoice}. Şık)</td></tr>
+                <tr><td>720 Direkt İşçilik Giderleri</td><td class="num">${fmt(yDig)}</td><td class="num">—</td></tr>
+                <tr><td>730 Genel Üretim Giderleri</td><td class="num">${fmt(yGug)}</td><td class="num">—</td></tr>
+                <tr><td>361 Ödenecek SGK Kesintileri</td><td class="num">—</td><td class="num">${fmt(sgkEmp + sgkErTotal)}</td></tr>
+                <tr><td>360 Ödenecek Vergi ve Fonlar</td><td class="num">—</td><td class="num">${fmt(gvTax)}</td></tr>
+                <tr><td>335 Personele Borçlar (Net Ücret)</td><td class="num">—</td><td class="num">${fmt(netWage)}</td></tr>
+                <tr class="total-row"><td>Tahakkuk Toplamı</td><td class="num">${fmt(totalCost)}</td><td class="num">${fmt(totalCost)}</td></tr>
+                <tr class="sub-row"><td colspan="3">Ödeme Kaydı</td></tr>
+                <tr><td>335 Personele Borçlar / 100-102 Kasa-Banka</td><td class="num">${fmt(netWage)}</td><td class="num">${fmt(netWage)}</td></tr>
+              </tbody>
+            </table></div>
+          `,
+          result: `Net Ödenecek Ücret = ${fmt(netWage)} TL`
+        }
+      ];
+
+      return { qHTML, steps };
+    }
+
+    function buildHalseyContent() {
+      const S = 10, R = 400, T = halseyT;
+      const base = R * T;
+      const saved = Math.max(0, S - T);
+      const bonus = 0.333 * saved * R;
+      const total = base + bonus;
+      const effRate = total / T;
+
+      return {
+        steps: [
+          {
+            title: 'Formül ve Zaman Tasarrufu Mantığı',
+            why: 'Halsey sisteminde standart sürenin altında yapılan her saat tasarrufun %33,3\'ü işçiye prim olarak verilir, %66,7\'si işletmede kalır.',
+            body: `<p><span class="formula">Ü = R·T + 0,333·(S − T)·R</span></p>`,
+            result: 'İşçi %33,3 | İşletme %66,7'
+          },
+          {
+            title: `Seçili Süre (T = ${T} saat) İçin Esas Ücret`,
+            why: 'Fiilen çalışılan süre saat ücreti ile çarpılarak garanti esas ücret bulunur.',
+            body: `<div style="margin-bottom:8px;">
+              <label style="font-size:0.82rem; font-weight:700;">Canlı Fiili Süre (T): <strong>${T} saat</strong></label>
+              <input type="range" min="4" max="10" step="1" value="${T}" style="width:100%;" oninput="updateHalseyT(this.value)" />
+            </div>
+            <p><span class="formula">${T} × 400 = ${fmt(base)} TL</span></p>`,
+            result: `Esas Ücret = ${fmt(base)} TL`
+          },
+          {
+            title: 'Zaman Tasarrufu Primi',
+            why: `Standart süreden ${saved} saat erken bitirildiği için %33,3 oranında prim hak edilir.`,
+            body: `<p><span class="formula">0,333 × (${S} − ${T}) × 400 = ${fmt(bonus)} TL</span></p>`,
+            result: `Prim = ${fmt(bonus)} TL`
+          },
+          {
+            title: 'Toplam Ücret ve Etkin Saat Ücreti',
+            why: 'İşçi ne kadar hızlı çalışırsa efektif saatlik kazancı o kadar yükselir.',
+            body: `<p>Toplam: <span class="formula">${fmt(base)} + ${fmt(bonus)} = ${fmt(total)} TL</span><br>Etkin Saat Ücreti: <span class="formula">${fmt(total)} / ${T} = ${fmt(effRate)} TL/saat</span></p>`,
+            result: `Toplam = ${fmt(total)} TL (${fmt(effRate)} TL/sa)`
+          }
+        ]
+      };
+    }
+
+    function buildGaussContent() {
+      const A = [
+        [1, -0.06, -0.10, 0, -0.06],
+        [-0.12, 1, -0.06, 0, -0.06],
+        [-0.10, -0.04, 1, -0.10, -0.08],
+        [-0.04, -0.03, -0.12, 1, -0.02],
+        [0, -0.04, 0, 0, 1]
+      ];
+      const D = [
+        [0.32, 0.18, 0.24, 0.20, 0.32],
+        [0.22, 0.25, 0.18, 0.35, 0.22],
+        [0.20, 0.40, 0.30, 0.35, 0.24]
+      ];
+      const bSum = gaussB.reduce((a, c) => a + c, 0);
+      const X = solveLinear(A, gaussB);
+      const e = D.map(row => row.reduce((acc, coeff, i) => acc + coeff * X[i], 0));
+      const eSum = e.reduce((a, c) => a + c, 0);
+      const prod1 = [580000, 420000, 700000];
+      const prod2 = prod1.map((v, i) => v + e[i]);
+      const grandTotal = prod2.reduce((a, c) => a + c, 0);
+
+      const qHTML = `
+        <p>5 yardımcı dairenin (A, B, C, D, E) direkt maliyetleri: ${hlSpan(1, `b = [${gaussB.map(v=>fmt(v,0)).join(', ')}]`)} (Toplam: ${hlSpan(4, `${fmt(bSum, 0)} TL`)}).</p>
+        <p>Esas üretim daireleri 1. dağıtım toplamları: ${hlSpan(5, '1 = 580.000, 2 = 420.000, 3 = 700.000')} (Toplam 1.700.000 TL).</p>
+        <div class="practice-drawer open" style="margin-top:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>Canlı b Vektörü (Direkt Maliyetler)</strong>
+            <button type="button" class="btn btn-sm" onclick="resetGaussB()">Sıfırla</button>
+          </div>
+          <div class="practice-grid">
+            ${['A (X1)','B (X2)','C (X3)','D (X4)','E (X5)'].map((lbl, idx) => `
+              <div class="practice-field"><label>${lbl}</label><input type="number" step="1000" value="${gaussB[idx]}" onchange="updateGaussB(${idx}, this.value)" /></div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      const steps = [
+        {
+          title: 'Yardımcı Daire Denklem Sistemi (Ax = b)',
+          why: 'Matematiksel dağıtımda yardımcı dairelerin birbirlerine verdikleri karşılıklı hizmetler eşanlı doğrusal denklemlerle tam olarak çözülür.',
+          body: `<ul>
+            <li><span class="formula">X1 = ${fmt(gaussB[0],0)} + 0,06X2 + 0,10X3 + 0,06X5</span></li>
+            <li><span class="formula">X2 = ${fmt(gaussB[1],0)} + 0,12X1 + 0,06X3 + 0,06X5</span></li>
+            <li><span class="formula">X3 = ${fmt(gaussB[2],0)} + 0,10X1 + 0,04X2 + 0,10X4 + 0,08X5</span></li>
+            <li><span class="formula">X4 = ${fmt(gaussB[3],0)} + 0,04X1 + 0,03X2 + 0,12X3 + 0,02X5</span></li>
+            <li><span class="formula">X5 = ${fmt(gaussB[4],0)} + 0,04X2</span></li>
+          </ul>`,
+          result: '5 bilinmeyenli doğrusal sistem kuruldu'
+        },
+        {
+          title: 'Matris Formu (x = A⁻¹b) & Gauss Yok Etme',
+          why: 'Katsayı matrisi A ile bilinmeyen vektörü x çarpılarak kısmi pivotlamalı 5×5 Gauss Yok Etme algoritması çalıştırılır.',
+          body: `<p>Tarayıcı içinde gerçek zamanlı <strong>Gauss Yok Etme</strong> uygulandı. Yukarıdaki direkt maliyet kutularını değiştirip sistemi yeniden çözdürebilirsiniz.</p>`,
+          result: 'Çözüm vektörü x bulundu ✓'
+        },
+        {
+          title: 'Yardımcı Daire Gayri Safi Maliyetleri (X1..X5)',
+          why: 'Bu değerler yardımcı dairelerin hem kendi direkt maliyetlerini hem diğer yardımcı dairelerden aldıkları payları içerir.',
+          body: `<div class="table-wrap"><table><thead><tr><th>Daire</th><th class="num">Direkt (b)</th><th class="num">Gayri Safi (X)</th></tr></thead><tbody>
+            ${['A (X1)','B (X2)','C (X3)','D (X4)','E (X5)'].map((lbl, i) => `<tr><td>${lbl}</td><td class="num">${fmt(gaussB[i])}</td><td class="num"><strong>${fmt(X[i])}</strong></td></tr>`).join('')}
+          </tbody></table></div>`,
+          result: `X1 = ${fmt(X[0])} | X2 = ${fmt(X[1])} | X3 = ${fmt(X[2])}`
+        },
+        {
+          title: 'Üretim Dairelerine Dağıtım (e = D·x)',
+          why: 'Gayri safi maliyetler üretim dağıtım matrisi D ile çarpılarak esas üretim yerlerine aktarılır.',
+          body: `<div class="table-wrap"><table><thead><tr><th>Üretim Dairesi</th><th class="num">Aktarılan Pay (e)</th></tr></thead><tbody>
+            <tr><td>1. Üretim Dairesi (e1)</td><td class="num"><strong>${fmt(e[0])}</strong></td></tr>
+            <tr><td>2. Üretim Dairesi (e2)</td><td class="num"><strong>${fmt(e[1])}</strong></td></tr>
+            <tr><td>3. Üretim Dairesi (e3)</td><td class="num"><strong>${fmt(e[2])}</strong></td></tr>
+            <tr class="total-row"><td>Denklik Kontrolü</td><td class="num">${fmt(eSum)} ≈ ${fmt(bSum)} ✓</td></tr>
+          </tbody></table></div>`,
+          result: `Toplam Aktarılan ≈ ${fmt(eSum)} TL`
+        },
+        {
+          title: '2. Dağıtım Sonu Esas Üretim Toplamları',
+          why: '1. dağıtım toplamlarına yardımcı dairelerden gelen paylar eklenerek nihai toplamlar bulunur.',
+          body: `<div class="table-wrap"><table><thead><tr><th>Üretim Dairesi</th><th class="num">1. Toplam</th><th class="num">+ Pay (e)</th><th class="num">2. Toplam</th></tr></thead><tbody>
+            <tr><td>1. Üretim Dairesi</td><td class="num">580.000,00</td><td class="num">${fmt(e[0])}</td><td class="num"><strong>${fmt(prod2[0])}</strong></td></tr>
+            <tr><td>2. Üretim Dairesi</td><td class="num">420.000,00</td><td class="num">${fmt(e[1])}</td><td class="num"><strong>${fmt(prod2[1])}</strong></td></tr>
+            <tr><td>3. Üretim Dairesi</td><td class="num">700.000,00</td><td class="num">${fmt(e[2])}</td><td class="num"><strong>${fmt(prod2[2])}</strong></td></tr>
+            <tr class="total-row"><td colspan="3">Genel Toplam</td><td class="num">${fmt(grandTotal)} YTL</td></tr>
+          </tbody></table></div>`,
+          result: `Genel Toplam = ${fmt(grandTotal, 0)} YTL ✓`
+        }
+      ];
+
+      return { qHTML, steps };
+    }
+
+    function buildCostFnSteps() {
+      return [
+        {
+          title: 'Yöntemin Mantığı ve Sınırı',
+          why: 'Yalnızca en yüksek ve en düşük faaliyet hacimleri kullanılarak doğrusal maliyet fonksiyonu tahmin edilir.',
+          body: `<p>Basit ve hızlıdır; ancak aradaki diğer dönem verilerini ihmal eder.</p>`,
+          result: 'Hedef: y = a + bx'
+        },
+        {
+          title: 'Hacim ve Maliyet Farkları',
+          why: 'Eğim hesabı için iki uç nokta arasındaki değişimler bulunur.',
+          body: `<p><span class="formula">Δx = 9.000 − 4.000 = 5.000 DİS</span><br><span class="formula">Δy = 8.400 − 5.600 = 2.800 YTL</span></p>`,
+          result: 'Δx = 5.000 | Δy = 2.800'
+        },
+        {
+          title: 'Birim Değişken Maliyet (b)',
+          why: 'Maliyet değişiminin hacim değişimine oranı eğimi (birim değişken maliyeti) verir.',
+          body: `<p><span class="formula">b = 2.800 / 5.000 = 0,56 YTL/DİS</span></p>`,
+          result: 'b = 0,56 YTL/DİS'
+        },
+        {
+          title: 'Sabit Maliyet (a)',
+          why: 'Toplam maliyetten değişken kısım çıkarılarak sabit kısım bulunur (her iki uç noktada aynı çıkmalıdır).',
+          body: `<p><span class="formula">a = 8.400 − (0,56 × 9.000) = 3.360 YTL</span><br>Kontrol: <span class="formula">5.600 − (0,56 × 4.000) = 3.360 YTL ✓</span></p>`,
+          result: 'a = 3.360 YTL'
+        },
+        {
+          title: 'Doğrusal Maliyet Fonksiyonu ve Canlı Tahmin',
+          why: 'Bu denklem ile herhangi bir DİS hacmi için tahmini endirek işçilik maliyeti hesaplanabilir.',
+          body: `<p><strong>y = 3.360 + 0,56x</strong></p>
+            <div style="margin-top:8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <label style="font-size:0.84rem; font-weight:700;">x (DİS):</label>
+              <input type="number" class="chk-input" id="costFnX" value="6000" oninput="calcCostFn()" />
+              <span id="costFnOut" class="formula">Tahmini y = 6.720,00 YTL</span>
+            </div>`,
+          result: 'y = 3.360 + 0,56x'
+        }
+      ];
+    }
+
+    function getResolvedQuestion(q) {
+      if (q.isPracticeExample2) {
+        const res = buildEx2Content();
+        return { ...q, questionHTML: res.qHTML, steps: res.steps };
+      }
+      if (q.isHalseyLive) {
+        const res = buildHalseyContent();
+        return { ...q, steps: res.steps };
+      }
+      if (q.isGaussLive) {
+        const res = buildGaussContent();
+        return { ...q, questionHTML: res.qHTML, steps: res.steps };
+      }
+      if (q.isCostFnLive) {
+        return { ...q, steps: buildCostFnSteps() };
+      }
+      return q;
+    }
+
+    /* =========================================================================
+       6. Render İşlemleri
+       ========================================================================= */
+    function updateStats() {
+      const total = QUESTIONS.length;
+      const solved = QUESTIONS.filter(q => appState.solved[q.id]).length;
+      const fav = QUESTIONS.filter(q => appState.fav[q.id]).length;
+      const pct = total ? Math.round((solved / total) * 100) : 0;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statSolved').textContent = solved;
+      document.getElementById('statFav').textContent = fav;
+      document.getElementById('statPct').textContent = `${pct}%`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+    }
+
+    function renderPdfChips() {
+      const wrap = document.getElementById('pdfChips');
+      const all = `<button type="button" class="chip ${currentPdfFilter==='all'?'active':''}" onclick="setPdfFilter('all')">Tümü <span class="chip-count">${QUESTIONS.length}</span></button>`;
+      const chips = PDF_META.map(m => {
+        const cnt = QUESTIONS.filter(q => q.pdf === m.name).length;
+        return `<button type="button" class="chip ${currentPdfFilter===m.name?'active':''}" onclick="setPdfFilter('${m.name.replace(/'/g, "\\'")}')">${m.name} <span class="chip-count">${cnt}</span></button>`;
+      }).join('');
+      wrap.innerHTML = all + chips;
+    }
+
+    function setPdfFilter(name) {
+      currentPdfFilter = name;
+      renderPdfChips();
+      showView('bank');
+      renderBank();
+    }
+
+    function renderBank() {
+      const grid = document.getElementById('cardsGrid');
+      const banner = document.getElementById('h1Banner');
+      const term = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      banner.style.display = currentPdfFilter === 'End307 h1.pdf' ? 'block' : 'none';
+
+      const list = QUESTIONS.filter(q => {
+        if (currentPdfFilter !== 'all' && q.pdf !== currentPdfFilter) return false;
+        if (term) {
+          const hay = `${q.pdf} ${q.title} ${q.type}`.toLowerCase();
+          if (!hay.includes(term)) return false;
+        }
+        return true;
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = currentPdfFilter === 'End307 h1.pdf' ? '' : `<p style="color:var(--text-muted);">Arama kriterlerine uygun soru bulunamadı.</p>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(q => {
+        const st = pdfStyle(q.pdf);
+        const solved = !!appState.solved[q.id];
+        const fav = !!appState.fav[q.id];
+        const stepCnt = q.isPracticeExample2 ? 6 : (q.isGaussLive ? 5 : (q.isHalseyLive ? 4 : (q.isCostFnLive ? 5 : q.steps.length)));
+        return `
+          <div class="list-card ${solved?'is-solved':''}">
+            <div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <span class="pdf-badge" style="background:${st.bg}; color:${st.color};">${q.pdf}</span>
+                <span class="type-badge">${q.type}</span>
+                ${q.starred ? `<span class="star-badge">★ Önemli</span>` : ''}
+              </div>
+              <div class="list-card-title">${q.title}</div>
+              <div class="list-card-meta">${stepCnt} gerekçeli adım • ${solved ? '✓ Çözüldü' : 'Bekliyor'}</div>
+            </div>
+            <div class="list-card-footer">
+              <button type="button" class="btn btn-sm" onclick="toggleFav('${q.id}', event)">${fav ? '★ Favori' : '☆ Favori'}</button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="openQuestion('${q.id}')">Adım Adım Çöz →</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderMap() {
+      const grid = document.getElementById('mapGrid');
+      grid.innerHTML = PDF_META.map(m => {
+        const qs = QUESTIONS.filter(q => q.pdf === m.name);
+        const solved = qs.filter(q => appState.solved[q.id]).length;
+        return `
+          <div class="map-card">
+            <div>
+              <span class="pdf-badge" style="background:${m.bg}; color:${m.color};">${m.name}</span>
+              <h3 style="margin:8px 0 4px; font-size:1rem;">${m.title}</h3>
+              <p style="font-size:0.84rem; color:var(--text-secondary);">${m.desc}</p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--border);">
+              <span style="font-size:0.82rem; font-weight:700;">${qs.length} soru • ${solved}/${qs.length} çözüldü</span>
+              <button type="button" class="btn btn-sm btn-primary" onclick="setPdfFilter('${m.name.replace(/'/g, "\\'")}')">Filtrele →</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function showView(v) {
+      stopAutoPlay();
+      currentView = v;
+      document.getElementById('bankView').style.display = v === 'bank' ? 'block' : 'none';
+      document.getElementById('mapView').style.display = v === 'map' ? 'block' : 'none';
+      document.getElementById('workspaceView').style.display = v === 'workspace' ? 'block' : 'none';
+      document.getElementById('btnMapView').classList.toggle('btn-primary', v === 'map');
+      if (v === 'bank') renderBank();
+      if (v === 'map') renderMap();
+    }
+
+    function openQuestion(id) {
+      stopAutoPlay();
+      activeQuestionId = id;
+      currentStep = 1;
+      activeMode = appState.preferredMode || 'step';
+      showView('workspace');
+      renderWorkspace();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openRandomQuestion() {
+      const q = QUESTIONS[Math.floor(Math.random() * QUESTIONS.length)];
+      openQuestion(q.id);
+    }
+
+    function setMode(mode) {
+      stopAutoPlay();
+      activeMode = mode;
+      appState.preferredMode = mode;
+      saveState();
+      renderWorkspace();
+    }
+
+    function renderWorkspace() {
+      const baseQ = QUESTIONS.find(x => x.id === activeQuestionId);
+      if (!baseQ) return;
+      const q = getResolvedQuestion(baseQ);
+      const st = pdfStyle(q.pdf);
+      const totalSteps = q.steps.length;
+      const isSolved = !!appState.solved[q.id];
+      const isFav = !!appState.fav[q.id];
+
+      const stepperDots = q.steps.map((_, i) => {
+        const idx = i + 1;
+        const cls = idx === currentStep ? 'current' : (idx < currentStep ? 'done' : '');
+        return `<button type="button" class="step-dot ${cls}" onclick="goStep(${idx})" title="Adım ${idx}">${idx}</button>`;
+      }).join('');
+
+      let rightContent = '';
+
+      if (activeMode === 'step') {
+        const stepCards = q.steps.map((s, i) => {
+          const idx = i + 1;
+          const colorCls = `c${((i) % 6) + 1}`;
+          if (idx <= currentStep) {
+            return `
+              <div class="step-card ${colorCls}" id="stepCard-${idx}">
+                <div class="step-head">
+                  <span class="step-title">${s.title}</span>
+                  <span class="step-tag">Adım ${idx} / ${totalSteps}</span>
+                </div>
+                <div class="step-body">
+                  <div class="why-box"><strong>Gerekçe / Neden?</strong> ${s.why}</div>
+                  <div class="calc-box">${s.body}</div>
+                  <div class="result-bar"><span>Ara Sonuç</span><span>${s.result}</span></div>
+                </div>
+              </div>
+            `;
+          } else {
+            return `<div class="step-locked" onclick="goStep(${idx})"><span>🔒 Adım ${idx}: ${s.title}</span><span>Sonraki adımda açılacak →</span></div>`;
+          }
+        }).join('');
+
+        rightContent = `
+          <div class="stepper-bar">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div class="stepper-dots">${stepperDots}</div>
+              <span class="kbd-hint">Kısayollar: <kbd>Boşluk</kbd>/<kbd>→</kbd> İleri · <kbd>←</kbd> Geri · <kbd>P</kbd> Oto</span>
+            </div>
+            <div class="stepper-actions">
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm" onclick="prevStep()" ${currentStep <= 1 ? 'disabled' : ''}>← Önceki Adım</button>
+                <button type="button" class="btn btn-sm btn-primary" onclick="nextStep()" ${currentStep >= totalSteps ? 'disabled' : ''}>Sonraki Adım →</button>
+                <button type="button" class="btn btn-sm" onclick="goStep(${totalSteps})">Tüm Adımları Aç</button>
+                <button type="button" class="btn btn-sm" onclick="goStep(1)">Başa Dön</button>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <select class="search-input" style="width:auto; padding:5px 8px; min-width:0;" onchange="autoSpeed=Number(this.value)">
+                  <option value="2000" ${autoSpeed===2000?'selected':''}>2 sn</option>
+                  <option value="2800" ${autoSpeed===2800?'selected':''}>2,8 sn</option>
+                  <option value="4000" ${autoSpeed===4000?'selected':''}>4 sn</option>
+                </select>
+                <button type="button" class="btn btn-sm ${autoTimer?'btn-warning':''}" id="btnAutoPlay" onclick="toggleAutoPlay()">${autoTimer ? '⏸ Duraklat' : '▶ Otomatik Anlatım'}</button>
+              </div>
+            </div>
+            <div class="auto-progress ${autoTimer?'active':''}"><div class="auto-progress-fill" id="autoProgFill"></div></div>
+          </div>
+          ${stepCards}
+        `;
+      } else if (activeMode === 'full') {
+        rightContent = q.steps.map((s, i) => {
+          const idx = i + 1;
+          const colorCls = `c${((i) % 6) + 1}`;
+          return `
+            <div class="step-card ${colorCls}">
+              <div class="step-head">
+                <span class="step-title">${s.title}</span>
+                <span class="step-tag">Adım ${idx} / ${totalSteps}</span>
+              </div>
+              <div class="step-body">
+                <div class="why-box"><strong>Gerekçe / Neden?</strong> ${s.why}</div>
+                <div class="calc-box">${s.body}</div>
+                <div class="result-bar"><span>Ara Sonuç</span><span>${s.result}</span></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        // Kendim Çözeyim (Kontrol) Modu
+        const checksHTML = (q.checks && q.checks.length > 0)
+          ? q.checks.map((c, idx) => `
+              <div class="chk-row">
+                <label>${c.label}</label>
+                <input type="text" class="chk-input" id="selfIn-${idx}" placeholder="Cevabınızı yazın" />
+                <button type="button" class="btn btn-sm btn-primary" onclick="checkSelf(${idx}, ${c.answer}, ${c.tol})">Kontrol Et</button>
+                <span class="chk-fb" id="selfFb-${idx}"></span>
+              </div>
+            `).join('')
+          : `<p style="color:var(--text-secondary);">Bu soru kavramsal/matris tabanlıdır. Önce kendi çözümünüzü kâğıda yazıp ardından 1. Adım ipucunu açabilirsiniz.</p>`;
+
+        rightContent = `
+          <div class="self-test-card">
+            <h3 style="font-size:1.05rem;">Kendim Çözeyim &amp; Cevap Kontrolü</h3>
+            ${checksHTML}
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+              <button type="button" class="btn btn-sm" onclick="toggleSelfHint()">💡 İpucu: 1. Adımı Gör</button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="setMode('step')">Adım Adım Çözüme Geç →</button>
+            </div>
+            <div id="selfHintBox" style="display:none; margin-top:6px;">
+              <div class="why-box"><strong>1. Adım — ${q.steps[0].title}:</strong> ${q.steps[0].why}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('workspaceView').innerHTML = `
+        <div class="workspace-header">
+          <div class="ws-top-row">
+            <button type="button" class="btn btn-sm" onclick="showView('bank')">← Tüm Sorular</button>
+            <div class="segmented" role="tablist">
+              <button type="button" class="seg-btn ${activeMode==='step'?'active':''}" onclick="setMode('step')">Adım Adım (Gerekçeli)</button>
+              <button type="button" class="seg-btn ${activeMode==='full'?'active':''}" onclick="setMode('full')">Tam Çözüm (Doğrudan)</button>
+              <button type="button" class="seg-btn ${activeMode==='self'?'active':''}" onclick="setMode('self')">Kendim Çözeyim (Kontrol)</button>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm ${isSolved?'btn-success':''}" onclick="toggleSolved('${q.id}')">${isSolved ? '✓ Çözüldü' : '○ Çözüldü İşaretle'}</button>
+              <button type="button" class="btn btn-sm ${isFav?'btn-warning':''}" onclick="toggleFav('${q.id}')">${isFav ? '★ Favori' : '☆ Favori'}</button>
+            </div>
+          </div>
+          <div class="ws-title-row">
+            <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+              <span class="pdf-badge" style="background:${st.bg}; color:${st.color};">📄 ${q.pdf}</span>
+              <span class="type-badge">${q.type}</span>
+            </div>
+            <h2 class="ws-title">${q.title}</h2>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <aside class="left-panel">
+            <div class="panel-label">
+              <span>SABİT SORU METNİ &amp; VERİLER</span>
+              <span style="font-weight:600; text-transform:none;">Aktif adıma göre vurgulanır</span>
+            </div>
+            <div class="question-text">${q.questionHTML}</div>
+          </aside>
+          <div class="right-panel">${rightContent}</div>
+        </div>
+      `;
+
+      applyHighlights(activeMode === 'full' ? totalSteps : (activeMode === 'step' ? currentStep : 0));
+    }
+
+    function applyHighlights(stepNum) {
+      document.querySelectorAll('.left-panel .hl').forEach(el => {
+        el.className = 'hl';
+        const target = Number(el.getAttribute('data-hl'));
+        if (!stepNum || !target) return;
+        const c = ((target - 1) % 6) + 1;
+        if (target === stepNum) el.classList.add(`hl-active-${c}`);
+        else if (target < stepNum) el.classList.add(`hl-done-${c}`);
+      });
+    }
+
+    /* =========================================================================
+       7. Adım Kontrol, Otomatik Anlatım & Klavye Kısayolları
+       ========================================================================= */
+    function goStep(n) {
+      const q = getResolvedQuestion(QUESTIONS.find(x => x.id === activeQuestionId));
+      if (!q) return;
+      currentStep = Math.max(1, Math.min(n, q.steps.length));
+      renderWorkspace();
+      const card = document.getElementById(`stepCard-${currentStep}`);
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function nextStep() {
+      const q = getResolvedQuestion(QUESTIONS.find(x => x.id === activeQuestionId));
+      if (q && currentStep < q.steps.length) goStep(currentStep + 1);
+      else stopAutoPlay();
+    }
+
+    function prevStep() {
+      if (currentStep > 1) goStep(currentStep - 1);
+    }
+
+    function toggleAutoPlay() {
+      if (autoTimer) { stopAutoPlay(); renderWorkspace(); return; }
+      const q = getResolvedQuestion(QUESTIONS.find(x => x.id === activeQuestionId));
+      if (!q || activeMode !== 'step') return;
+      if (currentStep >= q.steps.length) currentStep = 1;
+      autoTimer = setInterval(() => {
+        if (currentStep < q.steps.length) {
+          goStep(currentStep + 1);
+          triggerAutoBar();
+        } else {
+          stopAutoPlay();
+          renderWorkspace();
+        }
+      }, autoSpeed);
+      renderWorkspace();
+      triggerAutoBar();
+    }
+
+    function triggerAutoBar() {
+      const bar = document.getElementById('autoProgFill');
+      if (!bar) return;
+      bar.style.transition = 'none';
+      bar.style.width = '0%';
+      setTimeout(() => {
+        bar.style.transition = `width ${autoSpeed}ms linear`;
+        bar.style.width = '100%';
+      }, 30);
+    }
+
+    function stopAutoPlay() {
+      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (currentView !== 'workspace' || activeMode !== 'step') return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.code === 'Space' || e.key === 'ArrowRight') { e.preventDefault(); nextStep(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prevStep(); }
+      else if (e.key.toLowerCase() === 'p') { e.preventDefault(); toggleAutoPlay(); }
+    });
+
+    /* =========================================================================
+       8. Etkileşim Yardımcıları (Pratik, Tema, Favori, Kontrol)
+       ========================================================================= */
+    function togglePracticeDrawer() {
+      const d = document.getElementById('ex2Drawer');
+      if (d) d.classList.toggle('open');
+    }
+
+    function updateEx2Param(key, val) {
+      ex2Params[key] = Math.max(0, Number(val) || 0);
+      renderWorkspace();
+      const d = document.getElementById('ex2Drawer');
+      if (d) d.classList.add('open');
+    }
+
+    function resetEx2Params() {
+      ex2Params = { ...EX2_DEFAULT };
+      renderWorkspace();
+    }
+
+    function setEx2Journal(choice) {
+      ex2JournalChoice = choice;
+      renderWorkspace();
+    }
+
+    function updateHalseyT(val) {
+      halseyT = Number(val);
+      renderWorkspace();
+    }
+
+    function updateGaussB(idx, val) {
+      gaussB[idx] = Math.max(0, Number(val) || 0);
+      renderWorkspace();
+    }
+
+    function resetGaussB() {
+      gaussB = [...GAUSS_DEFAULT_B];
+      renderWorkspace();
+    }
+
+    function calcCostFn() {
+      const x = Number(document.getElementById('costFnX').value) || 0;
+      const y = 3360 + 0.56 * x;
+      document.getElementById('costFnOut').textContent = `Tahmini y = ${fmt(y)} YTL`;
+    }
+
+    function toggleSolved(id) {
+      appState.solved[id] = !appState.solved[id];
+      saveState();
+      updateStats();
+      if (currentView === 'workspace') renderWorkspace();
+      else renderBank();
+    }
+
+    function toggleFav(id, ev) {
+      if (ev) ev.stopPropagation();
+      appState.fav[id] = !appState.fav[id];
+      saveState();
+      updateStats();
+      if (currentView === 'workspace') renderWorkspace();
+      else renderBank();
+    }
+
+    function toggleSelfHint() {
+      const b = document.getElementById('selfHintBox');
+      if (b) b.style.display = b.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function checkSelf(idx, ans, tol) {
+      const inp = document.getElementById(`selfIn-${idx}`);
+      const fb = document.getElementById(`selfFb-${idx}`);
+      const val = parseFloat(inp.value.trim().replace(/\./g, '').replace(',', '.'));
+      if (Number.isNaN(val)) {
+        fb.className = 'chk-fb no'; fb.textContent = 'Geçerli sayı girin'; return;
+      }
+      if (Math.abs(val - ans) <= tol) {
+        fb.className = 'chk-fb ok'; fb.textContent = '✓ Doğru!';
+      } else {
+        fb.className = 'chk-fb no'; fb.textContent = '✗ Tekrar dene';
+      }
+    }
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      document.getElementById('btnTheme').textContent = t === 'dark' ? '☀️ Açık' : '🌙 Koyu';
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme(appState.theme);
+    }
+
+    document.getElementById('searchInput').addEventListener('input', () => {
+      if (currentView !== 'bank') showView('bank');
+      renderBank();
+    });
+
+    // İlk Yükleme
+    applyTheme(appState.theme);
+    updateStats();
+    renderPdfChips();
+    renderBank();
+  </script>
+<style>#ozBtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60}#oz{width:min(680px,94vw);max-height:86vh;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface,#fff);color:var(--text,#111);padding:18px;line-height:1.6}#oz::backdrop{background:#0008}#oz summary{cursor:pointer;font-weight:700;padding:10px 0;border-top:1px solid var(--border-strong)}</style>
+<button type="button" class="btn btn-primary" id="ozBtn">📘 Konu özeti</button>
+<dialog id="oz"><form method="dialog"><button class="btn btn-sm">Kapat</button></form><div id="ozList"></div></dialog>
+<script>(()=>{
+const T=[
+['mali|rasyo|Oran','Mali analiz ve oranlar',['Yatay: (cari − önceki) / önceki. Trend: yıl / baz yıl × 100.','Dikey: kalem / grup toplamı veya aktif toplamı; gelir tablosunda net satışlar.','Cari = DV / KVYK (≥2). Asit-test = (DV − stok) / KVYK (≥1). Nakit = (hazır + MK) / KVYK.','Stok bağımlılık = (KVYK − hazır − MK) / stok.','Kaldıraç = borç / aktif. Finansman = özkaynak / borç.','Devir hızı yükseldikçe süre (360 / hız) kısalır.']],
+['h4','Maliyet sınıflandırma',['Asıl maliyet = DİMM + DİŞ. Dönüşüm = DİŞ + GİM.','Sabit maliyetin toplamı, değişkenin birimi sabittir.','Batık maliyet kararı etkilemez; geçerli maliyet seçenekler arasında farklıdır.','Fırsat maliyeti: vazgeçilen en iyi seçeneğin net yararı.']],
+['h5|h6|Stok','Malzeme ve stok',['EOQ = √(2DS / h). D ve h aynı dönemde, para aynı birimde olmalı.','Toplam = P·D + S·D/Q + h·Q/2.','Sipariş noktası = emniyet stoku + günlük kullanım × bekleme.','FIFO ilk gireni, LIFO son gireni çıkarır. Fiyat artarken FIFO kârı yüksek gösterir.']],
+['h7|h8','İşçilik',['Fazla mesai normal ücreti direkt, zam kısmı genelde GİM sayılır.','Halsey: Ü = RT + %33,3(S − T)R.','Rowan: Ü = RT + (S − T)(T/S)R.']],
+['h9|h10','Amortisman',['Doğru hat: (maliyet − hurda) / ömür.','Çift azalan: oran 2/N, defter değerine uygulanır; hurdanın altına inilmez.','Kurulum gideri maliyete eklenir.']],
+['h11|Dağıtım','Gider dağıtımı ve sipariş maliyeti',['1. dağıtım: giderler tüm yerlere. 2. dağıtım: yardımcıdan esasa. 3. dağıtım: mamule.','Kademeli tek yönlü; matematiksel yöntem karşılıklı hizmeti denklemle çözer.','Sipariş maliyeti = devir + direkt malzeme + direkt işçilik + yüklenen GİM.']],
+['h12','GİM ve kapasite',['Yükleme haddi = bütçe GİM / faaliyet ölçüsü.','En yüksek-en düşük: b = Δmaliyet / Δhacim, a = y − bx.','Atıl = pratik − normal. Eksik = normal − çalışma.']],
+['Başabaş','Başabaş ve kâr planlama',['BBN adet = sabit / (fiyat − birim değişken).','BBN tutar = sabit / katkı oranı.','Hedef kâr: sabit giderlere kârı ekle.','Güven marjı = (satış − BBN) / satış.']]];
+const d=document.getElementById('oz');
+document.getElementById('ozBtn').onclick=()=>{
+const q=currentView==='workspace'&&QUESTIONS.find(x=>x.id===activeQuestionId);
+document.getElementById('ozList').innerHTML=T.map(([k,h,l])=>`<details ${q&&new RegExp(k).test(q.pdf)?'open':''}><summary>${h}</summary><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('');
+d.showModal();};})();</script>
+<style>#dnBtn{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60}#dn{width:min(680px,96vw);max-height:92vh;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface,#fff);color:var(--text,#111);padding:18px;line-height:1.55}#dn::backdrop{background:#000a}#dn label{display:block;border:1px solid var(--border-strong);border-radius:8px;padding:10px;margin:8px 0;cursor:pointer}.ok{border-color:#15803d!important;border-width:2px!important}.no{border-color:#b91c1c!important;border-width:2px!important}#oz svg{max-width:100%}</style>
+<button type="button" class="btn btn-primary" id="dnBtn">⏱️ Deneme sınavı</button><dialog id="dn"></dialog>
+<script>(()=>{
+/* özet ekleri: başlığa göre [anlamı, örnek, soruda ipucu, sık hata] */
+const X={
+'Mali analiz':['Tabloları anlamlı hale getirir: yatay analiz yıllar arasını, dikey analiz tek yılın içini, oranlar iki kalemin ilişkisini gösterir.','Dönen varlık 6.000, kısa vadeli borç 3.000 ise cari oran 2: her 1 TL borca 2 TL varlık var.','"Stoklar hariç" → asit-test. "Satış yapılamazsa" → nakit oranı. "Kaç günde" → 360 / devir hızı.','Stok devir hızında satışları değil satışların maliyetini kullan.'],
+'Maliyet sınıf':['Aynı gider, hangi soruyu sorduğuna göre farklı adlanır: izlenebiliyor mu, hacimle değişiyor mu, kararı etkiliyor mu?','Binayı depo yaparsan vazgeçtiğin kira fırsat maliyetidir.','"Geçmişte ödendi" → batık. "Seçeneklerde aynı" → geçersiz. "Bir birim daha" → marjinal.','Üretim artınca birim sabit maliyet düşer, toplamı aynı kalır.'],
+'Malzeme':['EOQ, sık sipariş vermenin masrafı ile çok stok tutmanın masrafını dengeler.','D=500, S=5, h=0,08 → Q=250; yılda 2 sipariş.','"Her siparişte / dolumda ücret" → S. "Birimi stokta tutma" → h. "Teslim süresi" → sipariş noktası.','Aylık talebi yıla çevir; senti dolara çevir.'],
+'İşçilik':['Mamule doğrudan izlenen emek direkt, kalanı genel imalat maliyetidir.','Saati 20 TL, 10 saat, %50 zam: 160 + 40 direkt ücret, 20 TL zam.','"Standart süre ve fiili süre" → primli sistem. Halsey sabit oran, Rowan T/S oranı.','Fazla mesainin tamamını zam sanma.'],
+'Amortisman':['Varlığın maliyetini kullanıldığı yıllara yaymaktır.','80.000, 5 yıl, çift azalan: 32.000, sonra 19.200.','"Her yıl eşit" → doğru hat. "Defter değeri üzerinden" → azalan bakiye.','Azalan bakiyede ilk yıl hurdayı çıkarma.'],
+'Gider':['Önce giderler bölümlere, sonra yardımcılardan üretim bölümlerine, en son mamule gider.','Dikiş 2.190, anahtar 40: birim 54,75; örgü payı 25 × 54,75.','"Karşılıklı hizmet" → matematiksel. "Önceden belirlenmiş tarife" → planlı.','Dağıtım sonunda genel toplam değişmemeli.'],
+'GİM':['GİM yıl sonunda belli olduğu için mamule tahmini bir oranla yüklenir.','300.000 TL / 200.000 birim = 1,5 TL.','"24 saat, hiç duruş yok" → teorik. "5 yıllık talep ortalaması" → normal.','Oranı bulduktan sonra siparişin kendi ölçüsüyle çarp.'],
+'Başabaş':['Katkı payı önce sabit giderleri öder; bitince kalan kârdır.','Fiyat 10, değişken 5, sabit 20.000 → 4.000 birim.','"Adet" isterse katkı payına, "TL tutar" isterse katkı oranına böl.','Adet ile TL’yi karıştırma.']};
+const bbn=`<svg viewBox="0 0 300 170" role="img" aria-label="Başabaş grafiği"><g fill="none" stroke="currentColor"><path d="M30 10V150H290"/><path d="M30 110H280" stroke-dasharray="4"/><path d="M30 110L280 40" stroke="#b91c1c" stroke-width="2"/><path d="M30 150L280 10" stroke="#15803d" stroke-width="2"/></g><circle cx="171" cy="71" r="4" fill="currentColor"/><g fill="currentColor" font-size="10"><text x="150" y="60">BBN</text><text x="225" y="18">Satış</text><text x="245" y="65">Toplam maliyet</text><text x="35" y="105">Sabit</text><text x="70" y="145">zarar</text><text x="225" y="40">kâr</text><text x="250" y="164">Adet</text></g></svg>`;
+const dag=`<p style="text-align:center"><b>Giderler</b><br>↓ 1. dağıtım (m², makine, kişi)<br><b>Esas + yardımcı yerler</b><br>↓ 2. dağıtım (yardımcıdan esasa)<br><b>Esas yerler</b><br>↓ 3. dağıtım (yükleme haddi)<br><b>Mamul / sipariş</b></p>`;
+document.getElementById('ozBtn').addEventListener('click',()=>document.querySelectorAll('#ozList details').forEach(d=>{const h=d.firstChild.textContent,k=Object.keys(X).find(k=>h.startsWith(k));if(!k)return;const[a,o,i,y]=X[k];d.insertAdjacentHTML('beforeend',`<p>${a}</p><p><b>Örnek:</b> ${o}</p><p><b>Soruda ipucu:</b> ${i}</p><p><b>Sık hata:</b> ${y}</p>${k==='Başabaş'?bbn:k==='Gider'?dag:''}`)}));
+/* soru|doğru|yanlış|yanlış|yanlış */
+const S=`Dönen varlık 400.000, hazır değer 100.000. Grup yüzdesi?|%25|%10|%40|%4
+Net satış 10.350.000'den 18.230.000'e çıktı. Yatay değişim yaklaşık?|%76|%43|%57|%176
+Cari oran 2, aktif 10.000, duran varlık 4.000. KVYK?|3.000|2.000|6.000|5.000
+Hazır 36.000, MK 24.000, KVYK 70.000. Nakit oranı?|0,86|0,51|1,17|0,34
+KVYK 60.000, nakit+MK 20.000, stok 120.000. Stok bağımlılık?|0,33|0,50|0,17|0,67
+Borç 90.000, kaldıraç 0,40. Özkaynak?|135.000|225.000|36.000|150.000
+Dönem kârı 120.000, finansman gideri 40.000. Faiz karşılama?|4|3|2|5
+Kredili satış 120.000, alacak 40.000. Tahsil süresi (gün)?|120|90|3|180
+SMM 105.000, stok başı 10.500, sonu 24.500. Stok süresi (gün)?|60|6|30|120
+D=4.000, S=625.000, h=5.000. EOQ?|1.000|500|2.000|800
+D=500, S=5, h=0,08, Q=250. Sipariş + taşıma maliyeti ($)?|20|10|220|40
+Yıllık talep 48.000, EOQ 4.000. Sipariş sayısı?|12|4|8|24
+Günlük en çok 400, ortalama 300, bekleme 18 gün. Sipariş noktası?|7.200|5.400|1.800|9.000
+Maliyet 50.000, hurda 10.000, 5 yıl. Doğru hat amortismanı?|8.000|10.000|12.000|20.000
+Maliyet 80.000, 5 yıl, çift azalan. 2. yıl amortismanı?|19.200|32.000|16.000|11.520
+Alış 20.000 + kurulum 2.000, hurda 4.000, 6 yıl. Doğru hat?|3.000|2.667|3.667|3.333
+Sabit 54.000, fiyat 35, değişken 25. BBN adet?|5.400|1.543|2.160|3.000
+Sabit 80.000, satış 200.000, değişken 100.000. BBN tutarı?|160.000|80.000|180.000|40.000
+Sabit 220.000, değişken 16, fiyat 28,80, satış 27.500. Kâr?|132.000|220.000|352.000|792.000
+Satış 5.000, BBN 4.000 adet. Güven marjı?|%20|%25|%80|%10
+Sabit 20.000, katkı payı 5, hedef kâr 15.000. Satış adedi?|7.000|4.000|3.000|3.500
+Bütçe GİM 350.000, 250.000 DİS. Yükleme haddi?|1,40|0,71|1,25|1,60
+9.000 DİS'te 8.400, 4.000 DİS'te 5.600 TL. Birim değişken?|0,56|0,93|1,40|0,62
+Devir 23.200, malzeme 4.000, işçilik 6.300, GİM 400×15. Sipariş maliyeti?|39.500|33.500|27.500|16.300
+Standart 10, fiili 8 saat, 400 TL, Rowan ücreti?|3.840|3.467|4.000|3.200
+Ek sipariş 20.000 adet, fiyat 850, birim değişken 700, atıl kapasite var. Ek kâr?|3.000.000|17.000.000|-5.000.000|1.000.000`;
+const V=`Geçmişte katlanılan ve geri dönülemeyen maliyet?|Batık maliyet|Fırsat maliyeti|Marjinal maliyet|Standart maliyet
+Seçilmeyen en iyi seçeneğin net yararı?|Fırsat maliyeti|Batık maliyet|Ek maliyet|Dönem maliyeti
+Dönüşüm maliyeti nedir?|DİŞ + GİM|DİMM + DİŞ|DİMM + GİM|DİMM + DİŞ + GİM
+Asıl maliyet nedir?|DİMM + DİŞ|DİŞ + GİM|DİMM + GİM|SMM + faaliyet gideri
+Üretim artarken birim sabit maliyet?|Azalır|Artar|Değişmez|Önce artar
+Hangisi dönem gideridir?|Reklam gideri|Direkt işçilik|Fabrika kirası|Makine amortismanı
+Hangisi direkt maliyettir?|Mamule giren hammadde|Ustabaşı maaşı|Fabrika kirası|Makine yağı
+Tek döneme ait tablo analizi?|Statik analiz|Dinamik analiz|Trend analizi|Yatay analiz
+Trend analizinde baz yıl nasıl olmalı?|Normal bir yıl|Kriz yılı|En kârlı yıl|Her zaman son yıl
+Fiyat artarken dönem kârını yüksek gösteren yöntem?|FIFO|LIFO|Sabit fiyat|Pazar fiyatı
+Her girişten sonra yeni fiyat hesaplayan yöntem?|Hareketli ortalama|Tartılı ortalama|FIFO|LIFO
+EOQ varsayımlarından biri?|Alış fiyatı miktardan etkilenmez|Talep bilinmez|Sipariş maliyeti sıfırdır|Stok maliyeti yoktur
+Ucuz kalemler için uygun stok yöntemi?|Çift depo|Otomatik sipariş|Sıkı kontrol|Sürekli sayım
+Hiç duruş olmadan ulaşılacak kapasite?|Teorik|Pratik|Normal|Beklenen
+Pratik − normal kapasite farkı?|Atıl kapasite|Eksik kapasite|Teorik kapasite|Beklenen kapasite
+Karşılıklı hizmeti tam dikkate alan dağıtım?|Matematiksel|Kademeli|Doğrudan|Basit
+Yardımcıdan esas yerlere dağıtım kaçıncıdır?|2. dağıtım|1. dağıtım|3. dağıtım|4. dağıtım
+Parça başına ödeme yapılan ücret sistemi?|Akord|Zaman|Halsey|Gantt
+Ücretten kesilmeyip işletmeye ek yük olan?|SGK işveren payı|SGK işçi payı|Gelir vergisi stopajı|Sendika aidatı
+Başabaş noktasında hangisi doğrudur?|Katkı payı = sabit maliyet|Satış = sabit maliyet|Değişken maliyet = 0|Katkı payı = 0
+Yenileme kararında geçersiz olan?|Eski makinenin defter değeri|Eski makinenin satış değeri|Yeni makinenin fiyatı|İşletme maliyeti farkı
+Atıl kapasitede özel siparişte alt fiyat sınırı?|Birim değişken maliyet|Tam maliyet|Liste fiyatı|Birim sabit maliyet`;
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const parse=(t,n)=>mix(t.split('\n')).slice(0,n).map(r=>{const[q,c,...w]=r.split('|');return{q,c,o:mix([c,...w]),a:null}});
+const d=document.getElementById('dn');let E,i,end,done,timer;
+const left=()=>Math.max(0,Math.ceil((end-Date.now())/1000));
+const clock=()=>`${left()/60|0}:${String(left()%60).padStart(2,'0')}`;
+function start(){E=mix([...parse(S,17),...parse(V,18)]);i=0;done=false;end=Date.now()+35*60000;clearInterval(timer);timer=setInterval(()=>{if(!left())finish();else{const t=d.querySelector('#dnT');if(t)t.textContent=clock()}},500);draw()}
+function finish(){done=true;clearInterval(timer);draw()}
+const btn=(a,t)=>`<button type="button" class="btn btn-sm" data-a="${a}">${t}</button> `;
+function opts(x,n){return x.o.map((o,k)=>`<label class="${done?(o===x.c?'ok':x.a===k?'no':''):''}"><input type="radio" name="r${n}" value="${k}" ${x.a===k?'checked':''} ${done?'disabled':''}> ${o}</label>`).join('')}
+function draw(){
+if(done){const ok=E.filter(x=>x.o[x.a]===x.c).length,bos=E.filter(x=>x.a===null).length;
+d.innerHTML=`<h3>Doğru ${ok} · Yanlış ${35-ok-bos} · Boş ${bos}</h3>${btn('new','Yeni deneme')}${btn('x','Kapat')}`+E.map((x,n)=>`<p><b>${n+1}. ${x.q}</b></p>${opts(x,n)}`).join('');return}
+d.innerHTML=`<p><b>Soru ${i+1} / 35</b> · Kalan <b id="dnT">${clock()}</b></p><p>${E[i].q}</p>${opts(E[i],i)}${btn('p','Önceki')}${btn('n','Sonraki')}${btn('f','Sınavı bitir')}${btn('x','Kapat')}<p>İşaretli: ${E.filter(x=>x.a!==null).length} / 35</p>`}
+d.addEventListener('change',e=>{if(!done){E[i].a=+e.target.value;draw()}});
+d.addEventListener('click',e=>{const a=e.target.dataset.a;if(!a)return;if(a==='x')return d.close();if(a==='new')return start();if(a==='f')return finish();i=Math.min(34,Math.max(0,i+(a==='n'?1:-1)));draw()});
+document.getElementById('dnBtn').onclick=()=>{d.showModal();E?draw():start()};
+})();</script>
+</body>
+</html>
